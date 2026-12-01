@@ -5272,13 +5272,23 @@ calm=matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more
 if(chromium&&supported&&!calm)document.documentElement.setAttribute('data-glass','refract');
 }catch(e){}})();
 </script>
+<script id="jaye-sound-a11y-v1">
+/* The music button is a toggle: aria-pressed carries the state, so its name must not also flip between Play and Pause (a screen reader would announce the state twice, and contradict itself). This keeps one stable name and leaves the error and unavailable messages alone. */
+(function(){try{
+var b=document.getElementById('soundButton');
+if(!b||typeof MutationObserver!=='function')return;
+var fold=function(){var v=b.getAttribute('aria-label');if(v==='Play background music'||v==='Pause background music')b.setAttribute('aria-label','Background music')};
+new MutationObserver(fold).observe(b,{attributes:true,attributeFilter:['aria-label']});
+fold();
+}catch(e){}})();
+</script>
 <main>
 <nav aria-label="Social link" class="glimpse-contact">
 <a aria-label="Open Instagram profile" href="https://www.instagram.com/cvechz" rel="noopener noreferrer" target="_blank"><span aria-hidden="true" class="contact-icon">◎</span><span>Je</span></a>
 </nav>
 <header aria-labelledby="jaye-wordmark" class="hero hero-section artifact-hero" id="archive-home">
 <div aria-hidden="true" class="hero-coordinate-line"><span>FIELD ARCHIVE</span><i></i><span>07 / 09</span><i></i><span>LIVE RECORD</span></div>
-<div aria-label="JAYE signature" class="hero-signature">
+<div aria-label="JAYE signature" class="hero-signature" role="group">
 <svg aria-label="JAYÉ Seven / One emblem" class="master-emblem" fill="none" role="img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="masterMetal" x1="10" y1="8" x2="90" y2="94" gradientUnits="userSpaceOnUse"><stop stop-color="#F4F7FC"/><stop offset=".28" stop-color="#C4CBD4"/><stop offset=".62" stop-color="#687589"/><stop offset=".84" stop-color="#E0E3E8"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><radialGradient id="masterCore" cx="0" cy="0" r="1" gradientTransform="translate(50 50) rotate(90) scale(30)"><stop stop-color="#C4CBD4" stop-opacity=".2"/><stop offset="1" stop-color="#07090D" stop-opacity="0"/></radialGradient><filter id="masterBloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
 <g class="master-emblem-rotor">
@@ -5320,7 +5330,7 @@ if(chromium&&supported&&!calm)document.documentElement.setAttribute('data-glass'
 <div class="artifact-caption artifact-caption--bottom"><span>FIG. A</span><span>THE IMPOSSIBLE ARCHIVE</span><span>Δ 07</span></div>
 </div>
 </div>
-<div aria-label="Explore the archive" class="hero-entry-grid">
+<div aria-label="Explore the archive" class="hero-entry-grid" role="group">
 <a aria-label="Open Talk to Effs’s Cat chat" class="cat-chat-mini hero-chat-entry" href="#nodeAISection">
 <span aria-hidden="true" class="cat-chat-mini-mark"></span>
 <span class="cat-chat-mini-copy"><span class="entry-eyebrow">01 / CHAT</span><strong>Cat AI</strong><small>Ask anything.</small></span>
