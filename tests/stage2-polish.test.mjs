@@ -43,9 +43,18 @@ test('entrance trim: ends the intro through its own skip button after the eclips
   assert.doesNotMatch(js, /classList\.(?:add|remove)|\.remove\(\)|innerHTML|sessionStorage|\.hidden\s*=/, 'it only clicks skip; the pinned controller does the closing')
 })
 
-test('Instagram: the old contact nav is gone and the credit is a safe link with an accessible name that contains its visible text', () => {
-  assert.doesNotMatch(page, /class="glimpse-contact"/)
-  assert.doesNotMatch(page, /aria-label="Open Instagram profile"/)
+test('Instagram: a glass icon button in the top-left corner (safe link, accessible name) plus the footer credit', () => {
+  const nav = /<nav aria-label="Social link" class="glimpse-contact"><a ([^>]*)><svg[^>]*aria-hidden="true"[\s\S]*?<\/svg><\/a><\/nav>/.exec(page)
+  assert.ok(nav, 'one icon-only link in the social nav')
+  assert.match(nav[1], /href="https:\/\/www\.instagram\.com\/cvechz"/)
+  assert.match(nav[1], /target="_blank"/)
+  assert.match(nav[1], /rel="noopener noreferrer"/)
+  assert.match(nav[1], /aria-label="[^"]*Instagram[^"]*"/)
+  assert.ok(page.indexOf('class="glimpse-contact"') < page.indexOf('id="archive-home"'), 'it comes before the hero')
+  assert.match(css, /html main>nav\.glimpse-contact a\{[^}]*width:46px;height:46px/)
+  assert.match(css, /html main>nav\.glimpse-contact a\{[^}]*backdrop-filter:blur\(var\(--glass-blur\)\)/)
+  assert.match(css, /html main>nav\.glimpse-contact a::before\{[^}]*conic-gradient\(from 200deg/)
+  assert.match(css, /html main>nav\.glimpse-contact a:focus-visible\{[^}]*outline:2px/)
   const m = /<footer>\s*<a ([^>]*)>([^<]*)<\/a>\s*<\/footer>/.exec(page)
   assert.ok(m, 'footer holds one link')
   assert.match(m[1], /href="https:\/\/www\.instagram\.com\/cvechz"/)
@@ -143,7 +152,7 @@ test('Parent Space entry card is 10% taller: desktop clamp scaled by 1.1, narrow
 })
 
 test('hero emblem sits in the top-left corner out of flow; Baew bubble is neutral glass without backdrop blur and sizes to its text', () => {
-  assert.match(css, /html #archive-home \.hero-signature\{position:absolute;top:11px;left:0;margin:0/)
+  assert.match(css, /html #archive-home \.hero-signature\{position:absolute;top:66px;left:0;margin:0/)
   const rule = css.match(/html \.strobi-widget \.strobi-bubble\{[^}]*\}/)[0]
   assert.match(rule, /width:fit-content/)
   assert.match(rule, /-webkit-backdrop-filter:none;backdrop-filter:none/)
@@ -156,4 +165,16 @@ test('hero emblem sits in the top-left corner out of flow; Baew bubble is neutra
   // The quick-help and note rows must keep fitting on one line, so the bubble is never taller than before.
   assert.match(css, /\.strobi-bubble p\{font-size:12px/)
   assert.match(css, /\.quick-help-actions\{gap:2px 4px\}/)
+})
+
+test('Cat AI and Experimental Worlds entry cards share one deep midnight body with a firmer edge', () => {
+  const r = css.match(/html #archive-home \.hero-entry-grid>\.cat-chat-mini,html #archive-home \.hero-entry-grid>\.archive-entry\{[^}]*\}/)[0]
+  assert.match(r, /background:linear-gradient\(115deg,rgba\(13,19,34,\.97\)/)
+  assert.match(r, /border-color:rgba\(158,178,212,\.4\)!important/)
+})
+
+test('Baew bubble body is a lighter steel than the dark sections it floats over, with darker pill buttons for contrast', () => {
+  const v = css.match(/\.strobi-bubble\{--bb:[^}]*\}/)[0]
+  assert.match(v, /--glass:42,52,72/)
+  assert.match(v, /--pill-a:20,26,40/)
 })
