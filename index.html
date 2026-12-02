@@ -5334,13 +5334,18 @@ html #jaye-background-switch:active{transform:scale(.96)}
 html #archive-home .hero-signature{position:absolute;top:11px;left:0;margin:0;width:auto}
 html #archive-home .hero-signature .master-emblem{width:46px;height:46px}
 @media(min-width:761px){html #archive-home .hero-signature{top:18px}html #archive-home .hero-signature .master-emblem{width:54px;height:54px}}
-/* 9 Baew bubble: neutral smoked glass (no backdrop blur, much less blue), sized to its text instead of always full width. Page CSS only; the widget's own CSS and scripts are untouched. The violet Freaky vibe keeps its own palette. */
-html .strobi-widget:not([data-vibe=freaky]) .strobi-bubble{--bb:178,190,210;--bb-hi:#e8edf6;--bb-dim:#a7b1c2;--glass:16,20,28;--glass-hi:38,46,62;--rim-lo:84,94,114;--rim-hi:176,190,214;--pill-a:48,57,76;--pill-b:34,41,57;--pill-edge:96,110,138;--jaye:200,211,232;--tail-fill:#181e2a}
-html .strobi-widget .strobi-bubble{width:fit-content;min-width:min(200px,100%);max-width:min(262px,100%);-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 34px) padding-box,linear-gradient(rgba(var(--glass),.78),rgba(var(--glass),.78)) padding-box,linear-gradient(148deg,rgba(var(--rim-hi),.46),rgba(var(--rim-lo),.8) 34%,rgba(var(--rim-lo),.6) 66%,rgba(var(--rim-hi),.7)) border-box;box-shadow:0 10px 24px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(var(--rim-hi),.1)}
-html .strobi-widget .strobi-bubble .bubble-scroll{padding:8px 12px 7px 14px}
-html .strobi-widget .strobi-bubble p{margin:6px 0 8px}
-/* The button rows wrap inside the width the text asks for, so they do not force the bubble to full width. */
-html .strobi-widget .strobi-bubble .bubble-actions,html .strobi-widget .strobi-bubble .quick-help-actions{width:0;min-width:100%}
+/* 9 Baew bubble: the site's optical glass language (directional sheen, Fresnel-style conic rim, soft lens glow) on a body that is almost opaque, so nothing behind it shows through the text. No backdrop blur. Slightly smaller type so the bubble is narrower but never taller than before. Page CSS only; the widget's own CSS and scripts are untouched. The violet Freaky vibe keeps its own palette. */
+html .strobi-widget:not([data-vibe=freaky]) .strobi-bubble{--bb:178,190,210;--bb-hi:#e8edf6;--bb-dim:#a7b1c2;--glass:14,18,27;--glass-hi:38,46,62;--rim-lo:84,94,114;--rim-hi:176,190,214;--pill-a:48,57,76;--pill-b:34,41,57;--pill-edge:96,110,138;--jaye:200,211,232;--tail-fill:#161b27}
+html .strobi-widget .strobi-bubble{width:fit-content;min-width:min(176px,100%);max-width:min(266px,100%);-webkit-backdrop-filter:none;backdrop-filter:none;background:radial-gradient(70% 55% at 14% 0,rgba(255,255,255,.16),rgba(255,255,255,0) 70%) padding-box,linear-gradient(112deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.04) 24%,rgba(255,255,255,0) 46%) padding-box,linear-gradient(180deg,rgba(var(--glass-hi),.55),rgba(var(--glass-hi),0) 30px) padding-box,linear-gradient(135deg,rgba(var(--glass),.9),rgba(var(--glass),.95) 74%) padding-box,conic-gradient(from 200deg,rgba(var(--rim-hi),.78),rgba(var(--rim-hi),.14) 24%,rgba(var(--rim-hi),.12) 52%,rgba(var(--rim-hi),.34) 74%,rgba(var(--rim-hi),.78)) border-box;box-shadow:0 10px 24px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -12px 16px -14px rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.03)}
+html .strobi-widget .strobi-bubble .bubble-scroll{padding:7px 10px 6px 13px}
+html .strobi-widget .strobi-bubble p{font-size:12px;line-height:1.32;margin:5px 0 7px}
+html .strobi-widget .strobi-bubble .bubble-actions,html .strobi-widget .strobi-bubble .quick-help-actions{gap:2px 4px}
+html .strobi-widget .strobi-bubble .bubble-primary{font-size:9.5px}
+html .strobi-widget .strobi-bubble .bubble-actions .bubble-primary,html .strobi-widget .strobi-bubble .quick-help-actions .bubble-primary:first-child{padding:7px 9px!important}
+html .strobi-widget .strobi-bubble .bubble-secondary{font-size:9.5px}
+html .strobi-widget .strobi-bubble .mode-pill{font-size:9px;padding:7px 5px!important}
+html .strobi-widget .strobi-bubble .mode-pill.is-active:after{left:5px;right:5px}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){html .strobi-widget .strobi-bubble{background:linear-gradient(rgb(var(--glass)),rgb(var(--glass))) padding-box,linear-gradient(rgba(var(--rim-hi),.6),rgba(var(--rim-hi),.6)) border-box}}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control

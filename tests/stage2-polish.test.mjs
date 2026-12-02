@@ -149,4 +149,11 @@ test('hero emblem sits in the top-left corner out of flow; Baew bubble is neutra
   assert.match(rule, /-webkit-backdrop-filter:none;backdrop-filter:none/)
   assert.doesNotMatch(rule, /blur\(/)
   assert.match(css, /html \.strobi-widget:not\(\[data-vibe=freaky\]\) \.strobi-bubble\{--bb:/)
+  // Liquid glass look (conic Fresnel rim + sheen) on a body that is at least 90% opaque, so the page never shows through the text.
+  assert.match(rule, /conic-gradient\(from 200deg/)
+  const bodyAlphas = [...rule.matchAll(/linear-gradient\(135deg,rgba\(var\(--glass\),([.\d]+\)),rgba\(var\(--glass\),([.\d]+)\)/g)]
+  assert.ok(bodyAlphas.length === 1 && Number(bodyAlphas[0][1].replace(')', '')) >= 0.9 && Number(bodyAlphas[0][2]) >= 0.9)
+  // The quick-help and note rows must keep fitting on one line, so the bubble is never taller than before.
+  assert.match(css, /\.strobi-bubble p\{font-size:12px/)
+  assert.match(css, /\.quick-help-actions\{gap:2px 4px\}/)
 })
