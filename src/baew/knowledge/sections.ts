@@ -13,7 +13,7 @@ export const SECTIONS: SectionEntry[] = [
     verification: 'verified',
     summary: 'The opening page of JAYE, with entrances to the Archive, the Cat chat and the Experimental Worlds puzzles.',
     explain:
-      'This is the opening page of JAYE, a private archive described as “a private index of things unrecorded”. From here you can scroll into the Archive, talk to Effs’s Cat, or go straight to the Experimental Worlds puzzles.',
+      'From here you can scroll into the Archive, talk to Cat, or go straight to the Experimental Worlds puzzles.',
     recap: 'This is the opening page of JAYE.',
     welcome:
       'This is a private archive, described as “a private index of things unrecorded”. Scroll to enter the Archive, or tap me whenever you would like a section explained.',
