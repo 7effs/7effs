@@ -16,7 +16,7 @@ export const SECTIONS: SectionEntry[] = [
       'From here you can scroll into the Archive, talk to Cat, or go straight to the Experimental Worlds puzzles.',
     recap: 'This is the opening page of JAYE.',
     welcome:
-      'This is a private archive, described as “a private index of things unrecorded”. Scroll to enter the Archive, or tap me whenever you would like a section explained.',
+      'Scroll to enter the Archive, or tap me whenever you would like a section explained.',
     deeper: [
       {
         topic: 'contents',
