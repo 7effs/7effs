@@ -23,7 +23,8 @@ test('the polish style and the trim script exist once, ahead of <main>, and the 
 test('only --glass-* and --motion-* custom properties are introduced', () => {
   const props = [...css.matchAll(/(?:^|[;{])\s*(--[\w-]+)\s*:/g)].map((m) => m[1])
   assert.ok(props.length > 0)
-  for (const p of props) assert.match(p, /^--(?:glass|motion)-/, p)
+  // New props are namespaced; the Baew bubble block only re-values the widget's existing palette props, scoped to .strobi-bubble.
+  for (const p of props) assert.match(p, /^--(?:(?:glass|motion)-|(?:bb|bb-hi|bb-dim|glass|glass-hi|rim-lo|rim-hi|pill-a|pill-b|pill-edge|jaye|tail-fill)$)/, p)
 })
 
 test('entrance: the closing JAYE scene is hidden, the lock-in CSS is not edited, and the eclipse block is unchanged in role', () => {
@@ -133,4 +134,19 @@ test('Parent Space: the Saturn artwork is replaced by a still katana cut, with n
     assert.doesNotMatch(svg, /<animate|<set |@keyframes|<script|href=|<image/, 'a still, self-contained drawing')
   }
   assert.doesNotMatch(css.slice(css.indexOf('7 Parent Space')), /saturn-planet|saturn\.webp|saturn-planet\.webp/, 'no texture or planet image is used')
+})
+
+test('Parent Space entry card is 10% taller: desktop clamp scaled by 1.1, narrow floors set above content height', () => {
+  assert.match(css, /@media\(min-width:881px\)\{html \.parent-interface-entry\{min-height:clamp\(473px,50\.6vw,660px\)\}\}/)
+  assert.match(css, /@media\(max-width:880px\)\{html \.parent-interface-entry\{min-height:368px\}\}/)
+  assert.match(css, /@media\(max-width:340px\)\{html \.parent-interface-entry\{min-height:315px\}\}/)
+})
+
+test('hero emblem sits in the top-left corner out of flow; Baew bubble is neutral glass without backdrop blur and sizes to its text', () => {
+  assert.match(css, /html #archive-home \.hero-signature\{position:absolute;top:11px;left:0;margin:0/)
+  const rule = css.match(/html \.strobi-widget \.strobi-bubble\{[^}]*\}/)[0]
+  assert.match(rule, /width:fit-content/)
+  assert.match(rule, /-webkit-backdrop-filter:none;backdrop-filter:none/)
+  assert.doesNotMatch(rule, /blur\(/)
+  assert.match(css, /html \.strobi-widget:not\(\[data-vibe=freaky\]\) \.strobi-bubble\{--bb:/)
 })
