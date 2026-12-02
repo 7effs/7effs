@@ -19,12 +19,14 @@ const all = blocks(page)
 const styles = all.filter((b) => b.tag === 'style')
 const byKey = new Map(all.map((b) => [b.key, b]))
 
+// Re-pinned with the owner's approval (dead-CSS cleanup): the earlier copies of duplicated @keyframes and the nine unused ones were removed from the blocks listed below,
+// and the two scripts that shared an id with a style block were renamed (their bodies are byte-identical). Effective animations were compared before and after in a browser.
 // ---- pins (generated from the untouched page; do not edit by hand) --------------------------------------------------------------
 // [key, first 12 hex of sha256(body)]. Key = tag:id, or tag:#hash for the six unnamed scripts, or script-src:<href>.
 const BLOCKS = [
-  ['style:jaye-reflective-obsidian', 'b02b6a13165b'],
+  ['style:jaye-reflective-obsidian', 'f292917148bb'],
   ['style:jaye-premium-craft-pass', '3d88b6490bab'],
-  ['style:jaye-premium-atmospheric-materials', '5d5e1d85c49c'],
+  ['style:jaye-premium-atmospheric-materials', 'a09d230b54bc'],
   ['style:jaye-cinematic-art-direction-v1', 'f38f1e75e84c'],
   ['style:jaye-aurora-worlds-pass', 'ccb37728ae10'],
   ['style:jaye-archive-index-removal', '089cc27e4e83'],
@@ -60,13 +62,13 @@ const BLOCKS = [
   ['script:jaye-background-choice-runtime', '1ed6f17b0efd'],
   ['style:jaye-intro-peak-light-v7', 'bdd11655c18e'],
   ['script:jaye-intro-controller-v2', 'cfddc32f96ff'],
-  ['script:jaye-intro-peak-light-v7', '2bbb28a71c86'],
+  ['script:jaye-intro-peak-light-script-v7', '2bbb28a71c86'],
   ['style:jaye-state-presentation-art-direction', '8bfbbd813f6e'],
   ['style:experimental-worlds-top-spacing-emblem-fix', '275313bbd4d9'],
   ['style:experimental-worlds-prismatic-emblem-v2', 'c24a722cad00'],
   ['style:experimental-worlds-active-silver-emblem', '36ce4d6ffc7f'],
   ['style:glimpse-final-consolidated', '9a8ac1497b24'],
-  ['style:jaye-editorial-tighten-v2', '83d6c9e7f105'],
+  ['style:jaye-editorial-tighten-v2', '31d587d293a0'],
   ['style:jaye-isolated-memory-portal', '62321608bc01'],
   ['style:demi-devi-butterfly-contained-motion', '0610b098f7e1'],
   ['style:demi-devi-true-viewport-overlay', '0bceaaa00ad5'],
@@ -153,7 +155,7 @@ const BLOCKS = [
   ['script:jaye-entrance-once-v1', 'c9bad47281cd'],
   ['script:jaye-global-background-video-toggle-runtime', 'f4c9e8d87e9e'],
   ['script:jaye-archive-orbit', '32b4a8cb7c1e'],
-  ['script:jaye-section-selector-v1', '90d6ba996994'],
+  ['script:jaye-section-selector-script-v1', '90d6ba996994'],
   ['script:jaye-press-feedback-v1', '750b589a1e20'],
   ['style:jaye-ux-polish-v1', 'dedf3cea39fa'],
   ['style:jaye-switch-main-only-v1', '79aac2ccc7a3'],

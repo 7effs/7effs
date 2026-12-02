@@ -79,3 +79,58 @@ test('every backdrop-filter is written -webkit- first, so the minifier keeps bot
     assert.match(css.slice(Math.max(0, m.index - 120), m.index), /-webkit-backdrop-filter:[^;]*;$/, m[0])
   }
 })
+
+test('skip link: first element in <body>, targets <main id="jaye-main">, never changes location.hash, and the intro hides it through the pinned rule', () => {
+  assert.match(page, /<body>\s*<a class="jaye-skip-link" href="#jaye-main">Skip to main content<\/a>/)
+  assert.ok(page.includes('<main>'), 'the pinned style-order tests look for a bare <main>, so the target id and tabindex are set by the script')
+  const sk = all.find((b) => b.key === 'script:jaye-skip-link-v1')
+  assert.ok(sk && sk.index < mainAt)
+  assert.match(sk.body, /preventDefault\(\)/)
+  assert.match(sk.body, /m\.id='jaye-main'/)
+  assert.doesNotMatch(sk.body.replace(/\/\*[\s\S]*?\*\//g, '').split('addEventListener')[0], /querySelector\('main'\)/, 'main is not parsed yet when this script runs, so it must be looked up inside the click handler')
+  assert.doesNotMatch(sk.body, /location|hash/)
+  assert.match(css, /\.jaye-skip-link:focus\{transform:none;outline:2px/)
+  assert.ok(page.includes('html.jaye-intro-active body > :not(#jaye-intro-v1){visibility:hidden!important}'), 'the pinned intro rule that hides body children also hides the link')
+})
+
+test('switch hit area: the pill is drawn inside a transparent 6px border, so the target is at least 32px on both axes', () => {
+  assert.match(css, /html #jaye-background-switch\{[^}]*width:calc\(var\(--glass-switch-w\) \+ 12px\)[^}]*height:calc\(var\(--glass-switch-h\) \+ 12px\)[^}]*border:6px solid transparent/)
+  assert.match(css, /html #jaye-background-switch\{[^}]*background-clip:padding-box/)
+  assert.doesNotMatch(css.match(/html #jaye-background-switch\{[^}]*\}/)[0], /backdrop-filter/, 'a blur would paint over the transparent hit area')
+  assert.match(css, /html \.jaye-readout \.jr-trigger\{min-height:24px/)
+})
+
+test('SCROLL TO ENTER: same element and place, no endless bobbing, tight bold type and a stepped blinking square, still when motion is reduced', () => {
+  assert.ok(page.includes('<div aria-hidden="true" class="hero-floorline"><span></span><span>SCROLL TO ENTER</span></div>'), 'markup unchanged')
+  assert.match(css, /hero-floorline>span:last-child\{animation:none!important;[^}]*font:700 \.66rem\/1 "Helvetica Neue"[^}]*letter-spacing:\.005em/)
+  const cue = css.match(/@keyframes jayeCueBlink\{[^@]*?\}\}/)?.[0] ?? ''
+  assert.match(cue, /opacity/)
+  assert.doesNotMatch(cue, /(?:width|height|top|left|margin|transform)\s*:/)
+  assert.match(css, /prefers-reduced-motion:reduce\)\{html #archive-home \.hero-floorline>span:first-child\{animation:none/)
+})
+
+test('footer credit has no arrow glyph; it stays a plain underlined link', () => {
+  assert.doesNotMatch(css, /main>footer>a::after/)
+  assert.doesNotMatch(css, /2197/)
+})
+
+test('tap targets in the Baew and Cat AI areas are enlarged by page CSS only (coarse pointers for Baew); no Baew source or build output is touched', () => {
+  assert.match(css, /@media\(pointer:coarse\)\{html \.strobi-mascot-wrap \.hide-strobi::after\{content:"";position:absolute;inset:-9px\}\}/)
+  assert.match(css, /html \.node-ai-context\{min-height:32px\}/)
+  assert.match(css, /html \.node-ai-context input\{width:18px;height:18px/)
+})
+
+test('Parent Space: the Saturn artwork is replaced by a still katana cut, with no animation, and only decorative spans are touched', () => {
+  assert.match(css, /html \.parent-interface-entry \.parent-entry-saturn\{[^}]*animation:none!important[^}]*url\("data:image\/svg\+xml,/)
+  assert.match(css, /\.parent-entry-saturn>\*\{display:none!important\}/)
+  assert.match(css, /html \.parent-space-atlas-visual::before\{[^}]*animation:none!important[^}]*url\("data:image\/svg\+xml,/)
+  assert.match(css, /\.parent-space-constellation>text:first-of-type\{display:none\}|\.parent-space-constellation>text:first-of-type,/)
+  assert.ok(page.includes('<span aria-hidden="true" class="parent-entry-saturn">'), 'the decorative span stays in the markup')
+  const art = css.match(/url\("(data:image\/svg\+xml,[^"]+)"\)/g) ?? []
+  assert.equal(art.length, 2)
+  for (const u of art) {
+    const svg = decodeURIComponent(u.slice(5, -2).replace('data:image/svg+xml,', ''))
+    assert.doesNotMatch(svg, /<animate|<set |@keyframes|<script|href=|<image/, 'a still, self-contained drawing')
+  }
+  assert.doesNotMatch(css.slice(css.indexOf('7 Parent Space')), /saturn-planet|saturn\.webp|saturn-planet\.webp/, 'no texture or planet image is used')
+})
