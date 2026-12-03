@@ -5439,6 +5439,36 @@ new MutationObserver(fold).observe(b,{attributes:true,attributeFilter:['aria-lab
 fold();
 }catch(e){}})();
 </script>
+<style id="jaye-home-archive-boundary-v1">
+/* Homepage -> Archive threshold.
+   Diagnosis: the Archive panel (face ~L22) sat on a moving video whose lower area is anywhere from L4 to L28, so for
+   most of the loop it was dark-on-dark and the only separator was one 1px rule - the same device the hero floorline
+   just above it already uses. This block makes the boundary independent of the backdrop. It is box-shadow/outline only:
+   the panel itself gets no size, position or content change, and its artwork (::before/::after, background) is untouched.
+   Requested follow-up: the gap above the panel is larger by 10% three times over (--jg = the old margin x1.331). */
+html body>main{--jg:clamp(83px,10.7vw,149px)}
+@media (max-width:760px){html body>main{--jg:75px}}
+html body>main #archiveInterfaces.archive-interface-launcher.archive-portal-v3{margin-top:var(--jg)}
+html body>main #archiveInterfaces.archive-interface-launcher.archive-portal-v3{
+  border-top-color:rgba(238,242,248,.92);
+  /* a reveal frame: dim outer bezel 6px out, with a near-black seat between it and the panel */
+  outline:1px solid rgba(170,184,208,.42);
+  outline-offset:6px;
+  box-shadow:
+    inset 0 1px 0 rgba(237,242,250,.16),
+    inset 0 130px 110px -90px rgba(176,192,222,.17),
+    inset 0 -70px 90px -60px rgba(0,0,0,.62),
+    0 0 0 1px rgba(0,0,0,.55),
+    0 0 0 6px rgba(2,3,6,.78),
+    0 -30px 38px -20px rgba(0,0,0,.72),
+    0 46px 120px rgba(0,0,0,.5),
+    0 14px 34px rgba(0,0,0,.38);
+}
+@media (forced-colors:active){
+  html body>main #archiveInterfaces.archive-interface-launcher.archive-portal-v3{outline-color:CanvasText}
+}
+</style>
+
 <main>
 <nav aria-label="Social link" class="glimpse-contact"><a aria-label="@cvechz on Instagram, opens in a new tab" href="https://www.instagram.com/cvechz" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.6" r="4.1"/><path d="M4.4 20.2c0-3 2.1-5 5-5h5.2c2.9 0 5 2 5 5 0 .7-.5 1.2-1.2 1.2H5.6c-.7 0-1.2-.5-1.2-1.2z"/></svg></a></nav>
 <header aria-labelledby="jaye-wordmark" class="hero hero-section artifact-hero" id="archive-home">

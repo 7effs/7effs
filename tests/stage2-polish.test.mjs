@@ -190,3 +190,24 @@ test('hero text keeps a dark halo over the photo, and the contact pill has a lar
   assert.match(css, /\.hero-name-second\{text-shadow:0 1px 2px rgba\(0,0,0,\.6\)/)
   assert.match(css, /html main>nav\.glimpse-contact a::after\{content:"";position:absolute;inset:-7px -6px\}/)
 })
+
+test('homepage/Archive threshold: paint-only panel treatment and a 33% larger gap', () => {
+  const m = page.match(/<style id="jaye-home-archive-boundary-v1">([\s\S]*?)<\/style>/)
+  assert.ok(m, 'boundary block present')
+  const css = m[1].replace(/\/\*[\s\S]*?\*\//g, '')
+  const panel = css.match(/html body>main #archiveInterfaces\.archive-interface-launcher\.archive-portal-v3\{([^}]*)\}/g)
+  assert.ok(panel && panel.length === 3, 'three panel rules: paint, margin-top, forced-colors outline')
+  const paint = panel.find((r) => r.includes('outline:'))
+  assert.match(paint, /outline:1px solid/)
+  assert.match(paint, /outline-offset:6px/)
+  assert.match(paint, /box-shadow:/)
+  for (const prop of ['padding', 'height', 'width', 'top:', 'position', 'transform', 'background', 'clip-path', 'display', 'margin']) {
+    assert.ok(!new RegExp('[;{\\s]' + prop).test(paint.replace(/box-shadow|outline-offset/g, '')), 'panel paint rule must not set ' + prop)
+  }
+  assert.match(css, /html body>main\{--jg:clamp\(83px,10\.7vw,149px\)\}/, 'desktop gap = old clamp(62px,8vw,112px) x 1.1^3')
+  assert.match(css, /@media \(max-width:760px\)\{html body>main\{--jg:75px\}\}/, 'phone gap = old 56px x 1.1^3')
+  assert.match(css, /margin-top:var\(--jg\)/)
+  assert.match(css, /forced-colors:active/)
+  assert.ok(!/katana/.test(css) && !/jaye-katana-gap/.test(page), 'the gap carries no cut marks')
+  assert.ok(!/#archiveInterfaces[^{]*::(before|after)/.test(css), "the Archive panel's own pseudo-element artwork is not touched")
+})
