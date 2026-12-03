@@ -5430,17 +5430,21 @@ fold();
 }catch(e){}})();
 </script>
 <style id="jaye-home-archive-boundary-v1">
-/* Visual-only boundary: preserve the hero, Archive geometry, artwork, controls and Baew.
-   The existing Archive top shadow reaches upward into its existing margin, creating a
-   distinct dark threshold without adding height or moving either section. */
-body>main #archiveInterfaces.archive-interface-launcher.archive-portal-v3{
+/* Archive threshold: visual-only edge treatment. No layout, content or interaction changes. */
+#archiveInterfaces.archive-interface-launcher.archive-portal-v3{
+  border-top:1px solid rgba(224,227,232,.82);
   box-shadow:
-    0 -34px 64px -30px rgba(0,0,0,.98),
-    inset 0 1px 0 rgba(237,242,250,.12),
-    inset 0 -70px 90px -60px rgba(0,0,0,.62),
-    0 0 0 1px rgba(0,0,0,.55),
-    0 46px 120px rgba(0,0,0,.5),
-    0 14px 34px rgba(0,0,0,.38);
+    0 -1px 0 rgba(196,203,212,.34),
+    0 -18px 44px -20px rgba(196,203,212,.32),
+    0 0 0 1px rgba(0,0,0,.72),
+    0 42px 115px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(237,242,250,.16);
+}
+#archiveInterfaces.archive-interface-launcher.archive-portal-v3::after{
+  height:2px;
+  right:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(137,150,170,.38) 12%,rgba(237,242,250,.92) 48%,rgba(137,150,170,.46) 82%,transparent 100%);
+  box-shadow:0 0 16px rgba(196,203,212,.22),0 7px 24px rgba(196,203,212,.12);
 }
 </style>
 
