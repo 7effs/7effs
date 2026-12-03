@@ -5464,6 +5464,8 @@ html .jaye-katana-gap::before{
     linear-gradient(to bottom right,transparent calc(50% - .75px),rgba(236,241,250,.8) 50%,transparent calc(50% + .75px)),
     linear-gradient(to bottom right,transparent calc(50% - 3px),rgba(160,184,226,.17) 50%,transparent calc(50% + 3px));
 }
+/* from 761px the cards end only 33px above the hero's bottom (58px on phones), so cut A is shorter and sits below them */
+@media (min-width:761px){html .jaye-katana-gap::before{top:-28px;height:18px}}
 html .jaye-katana-gap::after{
   left:39%;top:calc(var(--jg) - 52px);height:40px;
   background:
