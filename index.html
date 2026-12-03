@@ -5379,6 +5379,21 @@ html main>nav.glimpse-contact a.is-alt:focus-visible+.ig-katana{opacity:0}
 @media(min-width:761px){html main>nav.glimpse-contact .ig-katana{width:76px;height:47.5px;margin:-23.75px 0 0 -38px}}
 @media(prefers-reduced-motion:reduce){html main>nav.glimpse-contact a{transition:none}html main>nav.glimpse-contact .ig-katana{display:none}}
 @media(forced-colors:active){html main>nav.glimpse-contact a.is-alt{opacity:1}html main>nav.glimpse-contact .ig-katana{display:none}}
+/* 15 Tap burst, about half the cost (the pinned original script is untouched; see the small observer script after the contact nav).
+   Here: each ring's second line is dropped, the large blurred glows are smaller or gone, and every part runs ~20% shorter. */
+html #touchFxLayer .touch-ring{box-shadow:0 0 8px rgba(196,203,212,.36)}
+html #touchFxLayer .touch-ring::after{display:none}
+html #touchFxLayer .touch-flash{box-shadow:0 0 6px 2px rgba(237,242,250,.9),0 0 16px 5px rgba(196,203,212,.5)}
+html #touchFxLayer .touch-core{box-shadow:0 0 6px 2px rgba(237,242,250,.8),0 0 14px 4px rgba(196,203,212,.45)}
+html #touchFxLayer .touch-particle{box-shadow:0 0 4px 1px rgba(196,203,212,.55)}
+html #touchFxLayer .touch-streak{box-shadow:none}
+html #touchFxLayer .touch-fragment::before,html #touchFxLayer .touch-fragment::after{box-shadow:none}
+html #touchFxLayer .touch-burst{animation-duration:.68s}
+html #touchFxLayer .touch-flash{animation-duration:.42s}
+html #touchFxLayer .touch-core{animation-duration:.58s}
+html #touchFxLayer .touch-ring{animation-duration:.62s}
+html #touchFxLayer .touch-ring.r2{animation-duration:.68s}
+html #touchFxLayer :is(.touch-particle,.touch-streak,.touch-fragment){animation-duration:calc(var(--dur) * .8)}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control
@@ -5463,6 +5478,36 @@ if("IntersectionObserver"in window)new IntersectionObserver(function(e){seen=e[e
 if("MutationObserver"in window)new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:["class"]});
 if(mq&&mq.addEventListener)mq.addEventListener("change",function(){if(mq.matches){alt=false;a.classList.remove("is-alt")}sync()});
 sync()})();</script>
+<script>/* jaye-tap-burst-lite-v1: the original tap burst (script above, untouched) builds 31 nodes per tap. Each node costs a style recalculation in this
+   page's large stylesheet plus an animated layer, so as soon as a burst is inserted - before it is ever styled - keep half of its particles,
+   streaks and fragments (still evenly spaced) and drop the widest ring, and keep at most 3 bursts alive (the original allows 5). */
+(function(){var L=document.getElementById("touchFxLayer");if(!L||!("MutationObserver"in window))return;
+new MutationObserver(function(list){list.forEach(function(m){m.addedNodes.forEach(function(b){
+if(b.nodeType!==1||!b.classList.contains("touch-burst"))return;
+var k=b.children,drop=[],p=0,s=0,f=0,i,c;
+for(i=0;i<k.length;i++){c=k[i];
+if(c.classList.contains("r3"))drop.push(c);
+else if(c.classList.contains("touch-particle")&&(p++%2))drop.push(c);
+else if(c.classList.contains("touch-streak")&&(s++%2))drop.push(c);
+else if(c.classList.contains("touch-fragment")&&(f++%2))drop.push(c)}
+drop.forEach(function(n){n.remove()})});
+while(L.childElementCount>3)L.firstElementChild.remove()})}).observe(L,{childList:true})})();</script>
+<script>/* jaye-offscreen-anim-pause-v1: about half of the page's infinite CSS animations (orbits, sweeps, glows in sections far below) keep ticking
+   while nobody can see them, several on paint-heavy properties (left, box-shadow, stroke-dashoffset). Once the intro is over, pause each one while its
+   container is more than 300px off screen and play it again when it comes back. Only animations this script paused are resumed, and never one the
+   stylesheet itself holds paused. Baew (.strobi-widget) and fixed-position elements are never touched; no timers or frame loops run. */
+(function(){if(!("IntersectionObserver"in window)||!document.getAnimations||!window.CSSAnimation)return;
+var root=document.documentElement,mine=new WeakSet(),hosts=new Map(),io=new IntersectionObserver(function(es){es.forEach(function(e){var list=hosts.get(e.target);if(!list)return;
+list.forEach(function(a){if(!e.isIntersecting){if(a.playState==="running"){mine.add(a);a.pause()}}else if(mine.has(a)){mine.delete(a);if(!held(a))a.play()}})})},{rootMargin:"300px 0px"}),started=false;
+function held(a){try{var t=a.effect.target,cs=getComputedStyle(t,a.effect.pseudoElement||null),n=cs.animationName.split(/,\s*/),p=cs.animationPlayState.split(/,\s*/),i=n.indexOf(a.animationName);return i>-1&&p[i%p.length]==="paused"}catch(x){return false}}
+function hostOf(a){var t=a.effect&&a.effect.target;if(!t||!t.closest||t.closest(".strobi-widget"))return null;if(getComputedStyle(t).position==="fixed")return null;
+var h=a.effect.pseudoElement?t:t.parentElement;while(h&&h!==document.body&&getComputedStyle(h).display==="contents")h=h.parentElement;return h||null}
+function scan(){var next=new Map();document.getAnimations().forEach(function(a){if(!(a instanceof CSSAnimation))return;try{if(a.effect.getComputedTiming().iterations!==Infinity)return}catch(x){return}
+var h=hostOf(a);if(!h)return;var l=next.get(h);if(!l)next.set(h,l=[]);l.push(a)});
+hosts=next;next.forEach(function(l,h){io.observe(h)})}
+function go(){if(started)return;started=true;setTimeout(scan,600);setTimeout(scan,3500);var d=0;addEventListener("scroll",function(){clearTimeout(d);d=setTimeout(scan,500)},{passive:true,once:true})}
+function ready(){if(root.classList.contains("jaye-intro-active"))return false;go();return true}
+if(!ready()){var mo=new MutationObserver(function(){if(ready())mo.disconnect()});mo.observe(root,{attributes:true,attributeFilter:["class"]})}})();</script>
 
 <header aria-labelledby="jaye-wordmark" class="hero hero-section artifact-hero" id="archive-home">
 <div aria-hidden="true" class="hero-coordinate-line"><span>FIELD ARCHIVE</span><i></i><span>07 / 09</span><i></i><span>LIVE RECORD</span></div>
