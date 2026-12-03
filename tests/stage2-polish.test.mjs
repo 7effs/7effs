@@ -51,8 +51,9 @@ test('Instagram: a glass icon button in the top-left corner (safe link, accessib
   assert.match(nav[1], /rel="noopener noreferrer"/)
   assert.match(nav[1], /aria-label="[^"]*Instagram[^"]*"/)
   assert.ok(page.indexOf('class="glimpse-contact"') < page.indexOf('id="archive-home"'), 'it comes before the hero')
+  assert.match(nav[0], /<circle[^>]*\/><path/, 'head and shoulders')
   assert.match(css, /html main>nav\.glimpse-contact a\{[^}]*width:52px;height:30px[^}]*border-radius:9px/)
-  assert.doesNotMatch(nav[0], /<rect|<path d="M12 2|r=".6"/, 'a contact @ symbol, not the Instagram logo')
+  assert.doesNotMatch(nav[0], /<rect|<path d="M12 2|r=".6"/, 'an account (person) symbol, not the Instagram logo')
   assert.match(css, /html main>nav\.glimpse-contact a\{[^}]*backdrop-filter:blur\(var\(--glass-blur\)\)/)
   assert.match(css, /html main>nav\.glimpse-contact a::before\{[^}]*conic-gradient\(from 200deg/)
   assert.match(css, /html main>nav\.glimpse-contact a:focus-visible\{[^}]*outline:2px/)
@@ -154,7 +155,7 @@ test('Parent Space entry card is 10% taller: desktop clamp scaled by 1.1, narrow
 
 test('hero emblem removed and phone title offset; Baew bubble is neutral glass without backdrop blur and sizes to its text', () => {
   assert.match(css, /html #archive-home \.hero-signature\{display:none!important\}/, 'the compass emblem is removed')
-  assert.match(css, /@media\(max-width:760px\)\{html #archive-home \.hero-composition\{margin-top:max\(0px,calc\(22\.3vh - 116px\)\);margin-top:max\(0px,calc\(22\.3svh - 116px\)\)\}\}/)
+  assert.match(css, /@media\(max-width:760px\)\{html #archive-home \.hero-composition\{margin-top:max\(0px,calc\(19\.4vh - 116px\)\);margin-top:max\(0px,calc\(19\.4svh - 116px\)\)\}\}/)
   assert.match(css, /html main>nav\.glimpse-contact\{position:absolute;top:19px;left:-9px/)
   const rule = css.match(/html \.strobi-widget \.strobi-bubble\{[^}]*\}/)[0]
   assert.match(rule, /width:fit-content/)
