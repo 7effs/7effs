@@ -5440,21 +5440,28 @@ fold();
 }catch(e){}})();
 </script>
 <style id="jaye-home-archive-boundary-v1">
-/* Archive threshold: visual-only edge treatment. No layout, content or interaction changes. */
-#archiveInterfaces.archive-interface-launcher.archive-portal-v3{
-  border-top:1px solid rgba(224,227,232,.82);
+/* Homepage -> Archive threshold.
+   Diagnosis: the Archive panel (face ~L22) sat on a moving video whose lower area is anywhere from L4 to L28, so for
+   most of the loop it was dark-on-dark and the only separator was one 1px rule - the same device the hero floorline
+   just above it already uses. This block makes the boundary independent of the backdrop. It is box-shadow/outline only:
+   no size, margin, position or content change, and the existing Archive artwork (::before/::after, background) is untouched. */
+html body>main #archiveInterfaces.archive-interface-launcher.archive-portal-v3{
+  border-top-color:rgba(238,242,248,.92);
+  /* a reveal frame: dim outer bezel 6px out, with a near-black seat between it and the panel */
+  outline:1px solid rgba(170,184,208,.42);
+  outline-offset:6px;
   box-shadow:
-    0 -1px 0 rgba(196,203,212,.34),
-    0 -18px 44px -20px rgba(196,203,212,.32),
-    0 0 0 1px rgba(0,0,0,.72),
-    0 42px 115px rgba(0,0,0,.28),
-    inset 0 1px 0 rgba(237,242,250,.16);
+    inset 0 1px 0 rgba(237,242,250,.16),
+    inset 0 130px 110px -90px rgba(176,192,222,.17),
+    inset 0 -70px 90px -60px rgba(0,0,0,.62),
+    0 0 0 1px rgba(0,0,0,.55),
+    0 0 0 6px rgba(2,3,6,.78),
+    0 -30px 38px -20px rgba(0,0,0,.72),
+    0 46px 120px rgba(0,0,0,.5),
+    0 14px 34px rgba(0,0,0,.38);
 }
-#archiveInterfaces.archive-interface-launcher.archive-portal-v3::after{
-  height:2px;
-  right:0;
-  background:linear-gradient(90deg,transparent 0%,rgba(137,150,170,.38) 12%,rgba(237,242,250,.92) 48%,rgba(137,150,170,.46) 82%,transparent 100%);
-  box-shadow:0 0 16px rgba(196,203,212,.22),0 7px 24px rgba(196,203,212,.12);
+@media (forced-colors:active){
+  html body>main #archiveInterfaces.archive-interface-launcher.archive-portal-v3{outline-color:CanvasText}
 }
 </style>
 

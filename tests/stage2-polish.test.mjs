@@ -190,3 +190,18 @@ test('hero text keeps a dark halo over the photo, and the contact pill has a lar
   assert.match(css, /\.hero-name-second\{text-shadow:0 1px 2px rgba\(0,0,0,\.6\)/)
   assert.match(css, /html main>nav\.glimpse-contact a::after\{content:"";position:absolute;inset:-7px -6px\}/)
 })
+
+test('homepage/Archive threshold is paint-only: outline + shadows, no layout, Archive artwork untouched', () => {
+  const m = page.match(/<style id="jaye-home-archive-boundary-v1">([\s\S]*?)<\/style>/)
+  assert.ok(m, 'boundary block present')
+  const css = m[1].replace(/\/\*[\s\S]*?\*\//g, "")
+  assert.match(css, /html body>main #archiveInterfaces\.archive-interface-launcher\.archive-portal-v3\{/, 'selector out-ranks the existing body>main rule')
+  assert.match(css, /outline:1px solid/)
+  assert.match(css, /outline-offset:6px/)
+  assert.match(css, /box-shadow:/)
+  assert.match(css, /forced-colors:active/)
+  for (const prop of ['margin', 'padding', 'height', 'width', 'top:', 'position', 'transform', 'background', 'clip-path', 'display']) {
+    assert.ok(!new RegExp('[;{\\s]' + prop).test(css.replace(/box-shadow|outline-offset/g, '')), 'must not set ' + prop)
+  }
+  assert.ok(!/::(before|after)/.test(css), 'existing pseudo-element artwork is not touched')
+})
