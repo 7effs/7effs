@@ -5368,17 +5368,18 @@ html #archive-home .hero-composition .hero-title-name{text-shadow:0 1px 2px rgba
 /* 13 Contact pill: an invisible larger touch area (about 64 x 44) around the 52 x 30 button. */
 html main>nav.glimpse-contact a::after{content:"";position:absolute;inset:-7px -6px}
 @media(min-width:761px){html main>nav.glimpse-contact a::after{inset:-4px -3px}}
-/* 14 Contact button: the whole button changes shape. The glass pill fades out and two crossed katana (a sibling svg, never clickable
-   itself - the pill underneath stays the link) fade in; 5 s later it reverses. Toggled by the small script after the nav. */
-html main>nav.glimpse-contact a{transition:color .2s,box-shadow .2s,opacity .55s ease}
-html main>nav.glimpse-contact a.is-alt{opacity:0}
-html main>nav.glimpse-contact a.is-alt:focus-visible{opacity:1}
-html main>nav.glimpse-contact .ig-katana{position:absolute;left:50%;top:50%;width:64px;height:40px;margin:-20px 0 0 -32px;overflow:visible;pointer-events:none;opacity:0;transform:scale(.78) rotate(-8deg);filter:drop-shadow(0 0 5px rgba(150,180,232,.4)) drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
-html main>nav.glimpse-contact a.is-alt+.ig-katana{opacity:1;transform:none}
-html main>nav.glimpse-contact a.is-alt:focus-visible+.ig-katana{opacity:0}
-@media(min-width:761px){html main>nav.glimpse-contact .ig-katana{width:76px;height:47.5px;margin:-23.75px 0 0 -38px}}
-@media(prefers-reduced-motion:reduce){html main>nav.glimpse-contact a{transition:none}html main>nav.glimpse-contact .ig-katana{display:none}}
-@media(forced-colors:active){html main>nav.glimpse-contact a.is-alt{opacity:1}html main>nav.glimpse-contact .ig-katana{display:none}}
+/* 14 Contact button: the whole button changes shape. The glass pill narrows into a round bead (width + radius; the margins keep its centre and the
+   nav's footprint fixed, so nothing around it moves) while the account symbol cross-fades into a butterfly; 5 s later it reverses.
+   Toggled by the small script after the nav. */
+html main>nav.glimpse-contact a{transition:color .2s,box-shadow .2s,width .7s cubic-bezier(.3,1.25,.5,1),margin .7s cubic-bezier(.3,1.25,.5,1),border-radius .7s cubic-bezier(.3,1.25,.5,1)}
+html main>nav.glimpse-contact a.is-alt{width:30px;margin:0 11px;border-radius:15px}
+html main>nav.glimpse-contact a svg{grid-area:1/1;transition:opacity .45s ease,transform .6s cubic-bezier(.3,1.25,.5,1)}
+html main>nav.glimpse-contact a .ig-alt{opacity:0;transform:scale(.55) rotate(-24deg)}
+html main>nav.glimpse-contact a.is-alt .ig-main{opacity:0;transform:scale(.55) rotate(24deg)}
+html main>nav.glimpse-contact a.is-alt .ig-alt{opacity:1;transform:none}
+@media(min-width:761px){html main>nav.glimpse-contact a.is-alt{width:36px;margin:0 13px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){html main>nav.glimpse-contact a,html main>nav.glimpse-contact a svg{transition:none}html main>nav.glimpse-contact a .ig-alt{display:none}}
+@media(forced-colors:active){html main>nav.glimpse-contact a .ig-alt{display:none}}
 /* 15 Tap burst, about half the cost (the pinned original script is untouched; see the small observer script after the contact nav).
    Here: each ring's second line is dropped, the large blurred glows are smaller or gone, and every part runs ~20% shorter. */
 html #touchFxLayer .touch-ring{box-shadow:0 0 8px rgba(196,203,212,.36)}
@@ -5394,6 +5395,37 @@ html #touchFxLayer .touch-core{animation-duration:.58s}
 html #touchFxLayer .touch-ring{animation-duration:.62s}
 html #touchFxLayer .touch-ring.r2{animation-duration:.68s}
 html #touchFxLayer :is(.touch-particle,.touch-streak,.touch-fragment){animation-duration:calc(var(--dur) * .8)}
+/* 16 Thin top header, agentic liquid glass without any backdrop blur. It is the first thing in the page flow, above the contact button and the sound
+   control, so the whole page (hero, Archive, the controls) sits --glass-bar lower. The "glass" is layers, not blur: a specular band across the top, two
+   refracted-blue corner glows, a cool steel body, a lit lower edge and a faint diagonal sheen. It scrolls away with the page (not fixed/sticky), so
+   section jumps and scroll-padding are unaffected; the fixed sound control starts below it and, where scroll-linked animation exists, rises
+   into the corner as the header leaves (no script). Inert and hidden from assistive tech. */
+html{--glass-bar:38px}
+@media(min-width:761px){html{--glass-bar:46px}}
+html body>.jaye-topbar{position:relative;z-index:2;height:var(--glass-bar);box-sizing:border-box;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;gap:11px;font-family:inherit;font-weight:600;font-size:10.5px;line-height:1;letter-spacing:.42em;text-transform:uppercase;
+  background:
+    linear-gradient(180deg,rgba(238,243,252,.2),rgba(238,243,252,.05) 40%,rgba(238,243,252,0) 52%),
+    radial-gradient(58% 190% at 0% 0%,rgba(140,168,222,.22),transparent 62%),
+    radial-gradient(58% 190% at 100% 0%,rgba(140,168,222,.17),transparent 62%),
+    linear-gradient(180deg,rgba(34,44,64,.8),rgba(14,19,31,.86));
+  border-bottom:1px solid rgba(214,224,242,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -8px 12px -10px rgba(255,255,255,.22),0 8px 22px rgba(0,0,0,.3)}
+html body>.jaye-topbar::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.075) 44%,transparent 56%);pointer-events:none}
+html body>.jaye-topbar::after{content:"";position:absolute;left:9%;right:9%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(240,246,255,.9) 50%,transparent);pointer-events:none}
+html body>.jaye-topbar-mark{position:relative;color:#e4eaf5;text-shadow:0 0 14px rgba(150,176,226,.4)}
+html body>.jaye-topbar>*{position:relative;margin-right:-.42em}
+html body>.jaye-topbar .jaye-topbar-mark{color:#e4eaf5;text-shadow:0 0 14px rgba(150,176,226,.4)}
+html body>.jaye-topbar .jaye-topbar-sub{color:#95a3ba}
+html body>.jaye-topbar i{width:3px;height:3px;border-radius:50%;background:rgba(190,206,236,.7);box-shadow:0 0 6px rgba(150,176,226,.7)}
+@media(min-width:761px){html body>.jaye-topbar{font-size:11.5px;gap:13px}}
+html .sound-control{translate:0 var(--glass-bar)}
+@supports (animation-timeline:scroll()){
+  @keyframes jayeSoundRise{from{translate:0 var(--glass-bar)}to{translate:0 0}}
+  html .sound-control{animation:jayeSoundRise linear both;animation-timeline:scroll(root block);animation-range:0 var(--glass-bar)}
+}
+@media(prefers-contrast:more){html body>.jaye-topbar{background:rgba(14,19,31,.97)}html body>.jaye-topbar .jaye-topbar-sub{color:#c3cde0}}
+@media(forced-colors:active){html body>.jaye-topbar{background:Canvas;border-bottom-color:CanvasText;box-shadow:none}html body>.jaye-topbar>*{color:CanvasText;text-shadow:none}}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control
@@ -5465,9 +5497,10 @@ new MutationObserver(fold).observe(b,{attributes:true,attributeFilter:['aria-lab
 fold();
 }catch(e){}})();
 </script>
+<div aria-hidden="true" class="jaye-topbar"><span class="jaye-topbar-mark">JAYE</span><i></i><span class="jaye-topbar-sub">7EFFS</span></div>
 <main>
-<nav aria-label="Social link" class="glimpse-contact"><a aria-label="@cvechz on Instagram, opens in a new tab" href="https://www.instagram.com/cvechz" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.6" r="4.1"/><path d="M4.4 20.2c0-3 2.1-5 5-5h5.2c2.9 0 5 2 5 5 0 .7-.5 1.2-1.2 1.2H5.6c-.7 0-1.2-.5-1.2-1.2z"/></svg></a><svg aria-hidden="true" class="ig-katana" focusable="false" viewBox="0 0 64 40"><defs><linearGradient id="igBlade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f4f7fc"/><stop offset="1" stop-color="#8e9db6"/></linearGradient></defs><g transform="translate(32 21) rotate(52)"><path d="M0-33C1.9-21 2.5-9 2.3 0L-1.4 0C-1.4-9-.9-21 0-33Z" fill="url(#igBlade)"/><path d="M.6-30C1.2-20 1.3-9 1.2-1" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".5" stroke-linecap="round"/><ellipse cx=".45" cy="1.4" rx="4.2" ry="1.5" fill="#b4c0d4" stroke="rgba(0,0,0,.4)" stroke-width=".4"/><path d="M-1.7 3H2.5L2.9 18H-2.1Z" fill="#273045"/><path d="M-1.8 6.5l4.6 1.6M-1.9 10l4.7 1.6M-2 13.5l4.8 1.6" fill="none" stroke="#8fa0bd" stroke-width=".6"/><ellipse cx=".4" cy="18.6" rx="2.8" ry="1.1" fill="#b4c0d4"/></g><g transform="translate(32 21) scale(-1 1) rotate(52)"><path d="M0-33C1.9-21 2.5-9 2.3 0L-1.4 0C-1.4-9-.9-21 0-33Z" fill="url(#igBlade)"/><path d="M.6-30C1.2-20 1.3-9 1.2-1" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".5" stroke-linecap="round"/><ellipse cx=".45" cy="1.4" rx="4.2" ry="1.5" fill="#b4c0d4" stroke="rgba(0,0,0,.4)" stroke-width=".4"/><path d="M-1.7 3H2.5L2.9 18H-2.1Z" fill="#273045"/><path d="M-1.8 6.5l4.6 1.6M-1.9 10l4.7 1.6M-2 13.5l4.8 1.6" fill="none" stroke="#8fa0bd" stroke-width=".6"/><ellipse cx=".4" cy="18.6" rx="2.8" ry="1.1" fill="#b4c0d4"/></g></svg></nav>
-<script>/* jaye-contact-symbol-v1: every 5 s the whole contact button changes shape - the glass pill gives way to two crossed katana - and 5 s later it is the pill again.
+<nav aria-label="Social link" class="glimpse-contact"><a aria-label="@cvechz on Instagram, opens in a new tab" href="https://www.instagram.com/cvechz" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="ig-main" focusable="false" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.6" r="4.1"/><path d="M4.4 20.2c0-3 2.1-5 5-5h5.2c2.9 0 5 2 5 5 0 .7-.5 1.2-1.2 1.2H5.6c-.7 0-1.2-.5-1.2-1.2z"/></svg><svg aria-hidden="true" class="ig-alt" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M11.1 11.3C10.6 7.4 7.7 4.3 4.3 4.3c-1.2 0-1.6 1.3-1 3.1.9 2.6 3.6 4.2 7.8 3.9zM11.1 12.7c-3.5-.2-6.5 1.2-7.2 3.6-.5 1.8.5 3.4 2.3 3.4 2.6 0 4.6-2.9 4.9-7z"/><g transform="matrix(-1 0 0 1 24 0)"><path d="M11.1 11.3C10.6 7.4 7.7 4.3 4.3 4.3c-1.2 0-1.6 1.3-1 3.1.9 2.6 3.6 4.2 7.8 3.9zM11.1 12.7c-3.5-.2-6.5 1.2-7.2 3.6-.5 1.8.5 3.4 2.3 3.4 2.6 0 4.6-2.9 4.9-7z"/></g><path d="M12 8.1c.5 0 .9.4.9.9v7.4c0 .5-.4.9-.9.9s-.9-.4-.9-.9V9c0-.5.4-.9.9-.9z"/><path d="M11.6 8.3C11.1 6.8 10.2 5.8 9.1 5.3M12.4 8.3c.5-1.5 1.4-2.5 2.5-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width=".9"/></svg></a></nav>
+<script>/* jaye-contact-symbol-v1: every 5 s the whole contact button changes shape - the glass pill morphs into a round liquid-glass bead holding a butterfly - and 5 s later it is the pill again.
    The timer only exists while it can be seen: it is cleared when the tab is hidden, the intro is running, the button is scrolled out of view,
    or reduced motion is on (then the pill simply stays). Nothing runs in the background otherwise. */
 (function(){var a=document.querySelector("main>nav.glimpse-contact a");if(!a)return;var root=document.documentElement,mq=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)"),t=0,seen=true,alt=false;
