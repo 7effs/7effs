@@ -152,9 +152,10 @@ test('Parent Space entry card is 10% taller: desktop clamp scaled by 1.1, narrow
   assert.match(css, /@media\(max-width:340px\)\{html \.parent-interface-entry\{min-height:315px\}\}/)
 })
 
-test('hero emblem sits in the top-left corner out of flow; Baew bubble is neutral glass without backdrop blur and sizes to its text', () => {
-  assert.doesNotMatch(css, /\.hero-signature\{[^}]*position:absolute/, 'the emblem stays in the hero flow')
-  assert.match(css, /@media\(max-width:760px\)\{html #archive-home \.hero-name-stack\{padding-top:max\(0px,calc\(27\.5vh \+ 6px - 190px\)\);padding-top:max\(0px,calc\(27\.5svh \+ 6px - 190px\)\)\}\}/)
+test('hero emblem removed and phone title offset; Baew bubble is neutral glass without backdrop blur and sizes to its text', () => {
+  assert.match(css, /html #archive-home \.hero-signature\{display:none!important\}/, 'the compass emblem is removed')
+  assert.match(css, /@media\(max-width:760px\)\{html #archive-home \.hero-composition\{margin-top:max\(0px,calc\(22\.3vh - 116px\)\);margin-top:max\(0px,calc\(22\.3svh - 116px\)\)\}\}/)
+  assert.match(css, /html main>nav\.glimpse-contact\{position:absolute;top:19px;left:-9px/)
   const rule = css.match(/html \.strobi-widget \.strobi-bubble\{[^}]*\}/)[0]
   assert.match(rule, /width:fit-content/)
   assert.match(rule, /-webkit-backdrop-filter:none;backdrop-filter:none/)
