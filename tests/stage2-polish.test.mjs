@@ -37,10 +37,12 @@ test('entrance trim: ends the intro through its own skip button after the eclips
   const js = script.body
   assert.match(js, /\.jaye-intro-skip/)
   assert.match(js, /skip\.click\(\)/)
-  assert.match(js, /,8300\)/)
+  assert.match(js, /seen\?60:8300/)
+  assert.match(js, /sessionStorage\.getItem\('jaye-intro-seen'\)/)
+  assert.match(js, /sessionStorage\.setItem\('jaye-intro-seen','1'\)/)
   assert.match(js, /prefers-reduced-motion: reduce/)
   assert.match(js, /catch\(e\)\{\}/)
-  assert.doesNotMatch(js, /classList\.(?:add|remove)|\.remove\(\)|innerHTML|sessionStorage|\.hidden\s*=/, 'it only clicks skip; the pinned controller does the closing')
+  assert.doesNotMatch(js, /classList\.(?:add|remove)|\.remove\(\)|innerHTML|localStorage|\.hidden\s*=/, 'it only clicks skip; the pinned controller does the closing')
 })
 
 test('Instagram: a glass icon button in the top-left corner (safe link, accessible name) plus the footer credit', () => {
@@ -181,4 +183,10 @@ test('Baew bubble body is a lighter steel than the dark sections it floats over,
   const v = css.match(/\.strobi-bubble\{--bb:[^}]*\}/)[0]
   assert.match(v, /--glass:42,52,72/)
   assert.match(v, /--pill-a:20,26,40/)
+})
+
+test('hero text keeps a dark halo over the photo, and the contact pill has a larger invisible touch area', () => {
+  assert.match(css, /html #archive-home \.hero-composition p\.jaye-sig\{color:#e6ebf3;text-shadow:/)
+  assert.match(css, /\.hero-name-second\{text-shadow:0 1px 2px rgba\(0,0,0,\.6\)/)
+  assert.match(css, /html main>nav\.glimpse-contact a::after\{content:"";position:absolute;inset:-7px -6px\}/)
 })
