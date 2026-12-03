@@ -51,7 +51,7 @@ test('Instagram: a glass icon button in the top-left corner (safe link, accessib
   assert.match(nav[1], /rel="noopener noreferrer"/)
   assert.match(nav[1], /aria-label="[^"]*Instagram[^"]*"/)
   assert.ok(page.indexOf('class="glimpse-contact"') < page.indexOf('id="archive-home"'), 'it comes before the hero')
-  assert.match(css, /html main>nav\.glimpse-contact a\{[^}]*width:49px;height:42px/)
+  assert.match(css, /html main>nav\.glimpse-contact a\{[^}]*width:52px;height:30px[^}]*border-radius:9px/)
   assert.doesNotMatch(nav[0], /<rect|<path d="M12 2|r=".6"/, 'a contact @ symbol, not the Instagram logo')
   assert.match(css, /html main>nav\.glimpse-contact a\{[^}]*backdrop-filter:blur\(var\(--glass-blur\)\)/)
   assert.match(css, /html main>nav\.glimpse-contact a::before\{[^}]*conic-gradient\(from 200deg/)
@@ -153,7 +153,8 @@ test('Parent Space entry card is 10% taller: desktop clamp scaled by 1.1, narrow
 })
 
 test('hero emblem sits in the top-left corner out of flow; Baew bubble is neutral glass without backdrop blur and sizes to its text', () => {
-  assert.match(css, /html #archive-home \.hero-signature\{position:absolute;top:64px;left:0;margin:0/)
+  assert.doesNotMatch(css, /\.hero-signature\{[^}]*position:absolute/, 'the emblem stays in the hero flow')
+  assert.match(css, /@media\(max-width:760px\)\{html #archive-home \.hero-name-stack\{padding-top:max\(0px,calc\(27\.5vh \+ 6px - 190px\)\);padding-top:max\(0px,calc\(27\.5svh \+ 6px - 190px\)\)\}\}/)
   const rule = css.match(/html \.strobi-widget \.strobi-bubble\{[^}]*\}/)[0]
   assert.match(rule, /width:fit-content/)
   assert.match(rule, /-webkit-backdrop-filter:none;backdrop-filter:none/)
@@ -168,14 +169,10 @@ test('hero emblem sits in the top-left corner out of flow; Baew bubble is neutra
   assert.match(css, /\.quick-help-actions\{gap:2px 4px\}/)
 })
 
-test('Cat AI and Experimental Worlds entry cards share one modern finish: midnight body, gradient hairline edge, glass icon tile, label rule; size untouched', () => {
+test('Cat AI and Experimental Worlds entry cards share one deep midnight body with a firmer edge', () => {
   const r = css.match(/html #archive-home \.hero-entry-grid>\.cat-chat-mini,html #archive-home \.hero-entry-grid>\.archive-entry\{[^}]*\}/)[0]
-  assert.match(r, /border:1px solid transparent!important/)
-  assert.match(r, /linear-gradient\(115deg,rgba\(13,19,34,\.97\)/)
-  assert.match(r, /border-box!important/)
-  assert.doesNotMatch(r, /(?:^|[;{])\s*(?:width|height|min-height|padding|margin|clip-path)\s*:/, 'no size or layout change')
-  assert.match(css, /\.cat-chat-mini-mark,html #archive-home \.hero-entry-grid \.archive-entry-icon\{[^}]*border-radius:14px/)
-  assert.match(css, /\.entry-eyebrow::before,[^{]*\{content:""/)
+  assert.match(r, /background:linear-gradient\(115deg,rgba\(13,19,34,\.97\)/)
+  assert.match(r, /border-color:rgba\(158,178,212,\.4\)!important/)
 })
 
 test('Baew bubble body is a lighter steel than the dark sections it floats over, with darker pill buttons for contrast', () => {
