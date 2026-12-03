@@ -46,7 +46,7 @@ test('entrance trim: ends the intro through its own skip button after the eclips
 })
 
 test('Instagram: a glass icon button in the top-left corner (safe link, accessible name) plus the footer credit', () => {
-  const nav = /<nav aria-label="Social link" class="glimpse-contact"><a ([^>]*)><svg[^>]*aria-hidden="true"[\s\S]*?<\/svg><\/a><\/nav>/.exec(page)
+  const nav = /<nav aria-label="Social link" class="glimpse-contact"><a ([^>]*)><svg[^>]*aria-hidden="true"[\s\S]*?<\/svg><\/a>(?:<svg aria-hidden="true" class="ig-katana"[\s\S]*?<\/svg>)?<\/nav>/.exec(page)
   assert.ok(nav, 'one icon-only link in the social nav')
   assert.match(nav[1], /href="https:\/\/www\.instagram\.com\/cvechz"/)
   assert.match(nav[1], /target="_blank"/)
@@ -189,4 +189,28 @@ test('hero text keeps a dark halo over the photo, and the contact pill has a lar
   assert.match(css, /html #archive-home \.hero-composition p\.jaye-sig\{color:#e6ebf3;text-shadow:/)
   assert.match(css, /\.hero-name-second\{text-shadow:0 1px 2px rgba\(0,0,0,\.6\)/)
   assert.match(css, /html main>nav\.glimpse-contact a::after\{content:"";position:absolute;inset:-7px -6px\}/)
+})
+
+test('contact button: the whole button changes shape (pill <-> two crossed katana) every 5 s, with no needless background work', () => {
+  const nav = /<nav aria-label="Social link" class="glimpse-contact">([\s\S]*?)<\/nav>\s*<script>([\s\S]*?)<\/script>/.exec(page)
+  assert.ok(nav, 'the swap script sits right after the nav')
+  const link = /<a [^>]*>[\s\S]*?<\/a>/.exec(nav[1])[0]
+  assert.equal((link.match(/<svg/g) || []).length, 1, 'the link keeps its single account glyph - the shape change is not an icon swap')
+  const kat = /<svg aria-hidden="true" class="ig-katana"[\s\S]*?<\/svg>/.exec(nav[1])
+  assert.ok(kat, 'katana overlay present, hidden from assistive tech')
+  assert.equal((kat[0].match(/<g transform=/g) || []).length, 2, 'two katana')
+  assert.ok(nav[1].indexOf('</a>') < nav[1].indexOf('ig-katana'), 'overlay is a sibling after the link, so a.is-alt+.ig-katana works and the link stays the click target')
+  const js = nav[2].replace(/\/\*[\s\S]*?\*\//g, '')
+  assert.match(js, /setInterval\([\s\S]*?,5000\)/, 'one 5-second timer')
+  assert.match(js, /clearInterval/, 'the timer is cleared when it should not run')
+  for (const gate of ['document.hidden', 'IntersectionObserver', 'prefers-reduced-motion', 'jaye-intro-active', 'visibilitychange'])
+    assert.ok(js.includes(gate), 'runs only when allowed: ' + gate)
+  assert.ok(!/requestAnimationFrame|setTimeout/.test(js), 'no frame loop or chained timeouts')
+  const css = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
+  assert.match(css, /a\.is-alt\{opacity:0\}/)
+  assert.match(css, /a\.is-alt\+\.ig-katana\{opacity:1/)
+  assert.match(css, /\.ig-katana\{[^}]*pointer-events:none/, 'the katana never intercepts taps')
+  assert.match(css, /a\.is-alt:focus-visible\{opacity:1\}/, 'keyboard focus always shows the pill')
+  assert.match(css, /prefers-reduced-motion:reduce\)\{[^@]*\.ig-katana\{display:none\}/, 'reduced motion never shows the katana')
+  assert.match(css, /forced-colors:active\)\{[^@]*a\.is-alt\{opacity:1\}/, 'forced colors keep the pill')
 })
