@@ -5444,7 +5444,33 @@ fold();
    Diagnosis: the Archive panel (face ~L22) sat on a moving video whose lower area is anywhere from L4 to L28, so for
    most of the loop it was dark-on-dark and the only separator was one 1px rule - the same device the hero floorline
    just above it already uses. This block makes the boundary independent of the backdrop. It is box-shadow/outline only:
-   no size, margin, position or content change, and the existing Archive artwork (::before/::after, background) is untouched. */
+   the panel itself gets no size, position or content change, and its artwork (::before/::after, background) is untouched.
+   Requested follow-up: the gap above the panel is 10% larger (--jg) and carries a few katana cuts. The cuts live on a zero-height,
+   aria-hidden, pointer-events:none sibling, so they add no layout of their own and nothing is clickable or announced. */
+html body>main{--jg:clamp(75px,9.7vw,136px)}
+@media (max-width:760px){html body>main{--jg:68px}}
+html body>main #archiveInterfaces.archive-interface-launcher.archive-portal-v3{margin-top:var(--jg)}
+html .jaye-katana-gap{display:flow-root;position:relative;height:0;margin:0;padding:0;pointer-events:none}
+/* two long, shallow cuts (as marked): A just above the hero's bottom hairline, B in the gap below it.
+   Each is a diagonal hairline plus a soft bloom, tapered at both ends by a horizontal mask. */
+html .jaye-katana-gap::before,html .jaye-katana-gap::after{
+  content:"";position:absolute;pointer-events:none;width:clamp(118px,31%,250px);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 20%,#000 80%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 20%,#000 80%,transparent);
+}
+html .jaye-katana-gap::before{
+  left:21%;top:-42px;height:22px;
+  background:
+    linear-gradient(to bottom right,transparent calc(50% - .75px),rgba(236,241,250,.8) 50%,transparent calc(50% + .75px)),
+    linear-gradient(to bottom right,transparent calc(50% - 3px),rgba(160,184,226,.17) 50%,transparent calc(50% + 3px));
+}
+html .jaye-katana-gap::after{
+  left:39%;top:calc(var(--jg) - 52px);height:40px;
+  background:
+    linear-gradient(to bottom right,transparent calc(50% - .8px),rgba(236,241,250,.85) 50%,transparent calc(50% + .8px)),
+    linear-gradient(to bottom right,transparent calc(50% - 3.2px),rgba(160,184,226,.18) 50%,transparent calc(50% + 3.2px));
+}
+
 html body>main #archiveInterfaces.archive-interface-launcher.archive-portal-v3{
   border-top-color:rgba(238,242,248,.92);
   /* a reveal frame: dim outer bezel 6px out, with a near-black seat between it and the panel */
@@ -5527,6 +5553,7 @@ html body>main #archiveInterfaces.archive-interface-launcher.archive-portal-v3{
 
 <div aria-hidden="true" class="hero-floorline"><span></span><span>SCROLL TO ENTER</span></div>
 </header>
+<div aria-hidden="true" class="jaye-katana-gap"></div>
 <section aria-label="Choose an archive interface" class="archive-interface-launcher archive-portal-v3" id="archiveInterfaces">
 <div class="portal-masthead"><span><i></i> CONTINUE THE ARCHIVE</span><span>THRESHOLD / 01</span><span></span></div>
 <div class="portal-layout">

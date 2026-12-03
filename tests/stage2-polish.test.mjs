@@ -191,17 +191,27 @@ test('hero text keeps a dark halo over the photo, and the contact pill has a lar
   assert.match(css, /html main>nav\.glimpse-contact a::after\{content:"";position:absolute;inset:-7px -6px\}/)
 })
 
-test('homepage/Archive threshold is paint-only: outline + shadows, no layout, Archive artwork untouched', () => {
+test('homepage/Archive threshold: paint-only panel treatment, +10% gap, katana cuts on an inert sibling', () => {
   const m = page.match(/<style id="jaye-home-archive-boundary-v1">([\s\S]*?)<\/style>/)
   assert.ok(m, 'boundary block present')
-  const css = m[1].replace(/\/\*[\s\S]*?\*\//g, "")
-  assert.match(css, /html body>main #archiveInterfaces\.archive-interface-launcher\.archive-portal-v3\{/, 'selector out-ranks the existing body>main rule')
-  assert.match(css, /outline:1px solid/)
-  assert.match(css, /outline-offset:6px/)
-  assert.match(css, /box-shadow:/)
-  assert.match(css, /forced-colors:active/)
-  for (const prop of ['margin', 'padding', 'height', 'width', 'top:', 'position', 'transform', 'background', 'clip-path', 'display']) {
-    assert.ok(!new RegExp('[;{\\s]' + prop).test(css.replace(/box-shadow|outline-offset/g, '')), 'must not set ' + prop)
+  const css = m[1].replace(/\/\*[\s\S]*?\*\//g, '')
+  const panel = css.match(/html body>main #archiveInterfaces\.archive-interface-launcher\.archive-portal-v3\{([^}]*)\}/g)
+  assert.ok(panel && panel.length === 3, 'three panel rules: paint, margin-top, forced-colors outline')
+  const paint = panel.find((r) => r.includes('outline'))
+  assert.match(paint, /outline:1px solid/)
+  assert.match(paint, /outline-offset:6px/)
+  assert.match(paint, /box-shadow:/)
+  for (const prop of ['padding', 'height', 'width', 'top:', 'position', 'transform', 'background', 'clip-path', 'display', 'margin']) {
+    assert.ok(!new RegExp('[;{\\s]' + prop).test(paint.replace(/box-shadow|outline-offset/g, '')), 'panel paint rule must not set ' + prop)
   }
-  assert.ok(!/::(before|after)/.test(css), 'existing pseudo-element artwork is not touched')
+  assert.match(css, /html body>main\{--jg:clamp\(75px,9\.7vw,136px\)\}/, 'desktop gap = old clamp(62px,8vw,112px) x 1.1 x 1.1')
+  assert.match(css, /@media \(max-width:760px\)\{html body>main\{--jg:68px\}\}/, 'phone gap = old 56px x 1.1 x 1.1')
+  assert.match(css, /margin-top:var\(--jg\)/)
+  assert.match(css, /forced-colors:active/)
+  // the cuts: one zero-height, inert, hidden-from-AT sibling between the hero and the panel
+  assert.equal((page.match(/class="jaye-katana-gap"/g) || []).length, 1)
+  assert.match(page, /<\/header>\s*<div aria-hidden="true" class="jaye-katana-gap"><\/div>\s*<section aria-label="Choose an archive interface"/)
+  assert.match(css, /\.jaye-katana-gap\{[^}]*height:0[^}]*pointer-events:none/)
+  assert.match(css, /\.jaye-katana-gap::before,html \.jaye-katana-gap::after\{[^}]*pointer-events:none/, "both cut pseudo-elements are inert")
+  assert.ok(!/#archiveInterfaces[^{]*::(before|after)/.test(css), 'the Archive panel\'s own pseudo-element artwork is not touched')
 })
