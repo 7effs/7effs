@@ -5361,10 +5361,18 @@ html[data-glass="refract"] main>nav.glimpse-contact a{-webkit-backdrop-filter:ur
 html #archive-home .hero-entry-grid>.cat-chat-mini,html #archive-home .hero-entry-grid>.archive-entry{background:linear-gradient(115deg,rgba(13,19,34,.97),rgba(5,8,16,.99) 62%,rgba(9,14,26,.98))!important;border-color:rgba(158,178,212,.4)!important;box-shadow:inset 0 1px 0 rgba(206,220,244,.12),0 14px 30px rgba(0,0,0,.4)}
 html #archive-home .hero-entry-grid .cat-chat-mini-copy small,html #archive-home .hero-entry-grid .archive-entry-copy span,html #archive-home .hero-entry-grid .archive-entry-copy small{color:#b4c0d3}
 html #archive-home .hero-entry-grid .entry-eyebrow{color:#b4c0d3}
+/* 12 Hero text over the photo: a brighter tagline and a tight dark halo on all three lines, so they stay readable over the light parts of the cover image. */
+html #archive-home .hero-composition p.jaye-sig{color:#e6ebf3;text-shadow:0 0 1px rgba(0,0,0,.9),0 0 5px rgba(0,0,0,.75),0 1px 12px rgba(0,0,0,.55)}
+html #archive-home .hero-composition .hero-name-second{text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.4),0 0 36px rgba(190,210,255,.3)}
+html #archive-home .hero-composition .hero-title-name{text-shadow:0 1px 2px rgba(0,0,0,.4),0 14px 55px rgba(3,4,4,.38)}
+/* 13 Contact pill: an invisible larger touch area (about 64 x 44) around the 52 x 30 button. */
+html main>nav.glimpse-contact a::after{content:"";position:absolute;inset:-7px -6px}
+@media(min-width:761px){html main>nav.glimpse-contact a::after{inset:-4px -3px}}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control
    just after the eclipse has cleared (about 8.3 s). The pinned controller then runs its normal exit; nothing else in it is changed.
+   After the first play in a browser session (sessionStorage flag), later visits skip straight to the page.
    Reduced motion never plays the intro, so there is nothing to trim there. */
 (function(){
   'use strict';
@@ -5373,14 +5381,16 @@ html #archive-home .hero-entry-grid .entry-eyebrow{color:#b4c0d3}
     if(!layer||layer.dataset.entranceTrim==='true')return;
     layer.dataset.entranceTrim='true';
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var seen=false;try{seen=window.sessionStorage.getItem('jaye-intro-seen')==='1'}catch(e){}
     var armed=false,mo=null;
     function arm(){
       if(armed||!layer.classList.contains('jaye-intro-play'))return;
       armed=true;if(mo)mo.disconnect();
+      try{window.sessionStorage.setItem('jaye-intro-seen','1')}catch(e){}
       window.setTimeout(function(){
         var skip=layer.querySelector('.jaye-intro-skip');
         if(skip&&layer.isConnected&&!layer.classList.contains('jaye-intro-exit'))skip.click();
-      },8300);
+      },seen?60:8300);
     }
     mo=new MutationObserver(arm);mo.observe(layer,{attributes:true,attributeFilter:['class']});
     arm();
