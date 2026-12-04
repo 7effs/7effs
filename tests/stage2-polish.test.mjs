@@ -242,3 +242,20 @@ test('scroll hardening: a swipe that starts on the Baew bubble passes to the pag
   assert.match(code, /setTimeout\(release,600\)/, 'and lets go again after the re-measure')
   assert.ok(!/scrollTo|scrollIntoView|requestAnimationFrame|setInterval/.test(code), 'it never moves the page itself')
 })
+
+test('Baew mascot: no tilted orbit ring, halo without a blur filter; tap-burst layer rests while the page scrolls', () => {
+  const css = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
+  assert.match(css, /html \.strobi-widget \.strobi-mascot-wrap::before,html \.strobi-widget\.bubble-open \.strobi-mascot-wrap::before\{content:none;display:none\}/, 'ring removed, also beats the .bubble-open rule')
+  const glow = /html \.strobi-widget \.mascot-glow\{([^}]*)\}/.exec(css)[1]
+  assert.match(glow, /filter:none/)
+  assert.match(glow, /radial-gradient/)
+  assert.ok(!/blur\(/.test(glow), 'halo is a gradient, not a blur filter')
+  const js = /<script>\/\* jaye-scroll-calm-v1[\s\S]*?<\/script>/.exec(page)
+  assert.ok(js, 'scroll-calm script present')
+  const code = js[0].replace(/\/\*[\s\S]*?\*\//g, '')
+  assert.match(code, /getElementById\('touchFxLayer'\)/)
+  assert.match(code, /addEventListener\('scroll'[\s\S]*?\{passive:true\}\)/)
+  assert.match(code, /style\.display='none'/)
+  assert.match(code, /setTimeout\([\s\S]*?,160\)/, 'comes back 160 ms after scrolling stops')
+  assert.ok(!/preventDefault|requestAnimationFrame|setInterval/.test(code))
+})

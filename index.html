@@ -5571,6 +5571,10 @@ html #touchFxLayer :is(.touch-particle,.touch-streak,.touch-fragment){animation-
 /* 16 Scroll that starts on the open Baew bubble: the bubble's text box is a scroll container with overscroll-behavior:contain, so a swipe that began on it
    was swallowed (the browser took the gesture, nothing moved) even when the text did not overflow. Let the swipe pass on to the page. */
 html .strobi-bubble .bubble-scroll{overscroll-behavior:auto}
+/* 17 Baew mascot: the thin tilted blue orbit ring that appears around it while the bubble is open is gone, and the soft halo is a plain radial gradient
+   instead of a blur(9px) filter (a filter layer that had to be redrawn every time the avatar's paths moved). Same look, one filter pass less. */
+html .strobi-widget .strobi-mascot-wrap::before,html .strobi-widget.bubble-open .strobi-mascot-wrap::before{content:none;display:none}
+html .strobi-widget .mascot-glow{filter:none;inset:calc(2px * var(--baew-avatar-scale,1));background:radial-gradient(circle,rgba(var(--bb,111,163,255),.3) 0,rgba(var(--bb,111,163,255),.17) 44%,rgba(var(--bb,111,163,255),0) 72%)}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control
@@ -5699,6 +5703,15 @@ addEventListener('resize',function(){
   if(saved===null)saved=b.style.minHeight;
   b.style.minHeight=Math.ceil(d.documentElement.scrollHeight)+'px';
   clearTimeout(t);t=setTimeout(release,600);
+},{passive:true});
+}catch(e){}})();</script>
+<script>/* jaye-scroll-calm-v1: while the page is scrolling, the tap-burst layer is switched off (display:none, so a burst that was started by the finger
+that is now swiping is not drawn or animated while the browser is trying to scroll), and comes back 160 ms after the scrolling stops. Taps are unaffected. */
+(function(){try{
+var L=document.getElementById('touchFxLayer'),t=0,off=false;if(!L)return;
+addEventListener('scroll',function(){
+  if(!off){off=true;L.style.display='none'}
+  clearTimeout(t);t=setTimeout(function(){off=false;L.style.display=''},160);
 },{passive:true});
 }catch(e){}})();</script>
 
