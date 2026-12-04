@@ -2275,7 +2275,7 @@ html #parent-interface-open:focus-visible{outline:2px solid var(--frost-white);o
 }
 </style>
 <style id="jaye-parent-workspace-heading-v2">
-/* Parent Workspace: three-line staggered display with a strong blue third line. */
+/* Parent Workspace: oversized, tightly stacked editorial display. */
 html #parent-interface-open .parent-interface-entry-head{
   width:100%!important;min-height:0!important;gap:0!important;padding:0!important;
 }
@@ -2289,23 +2289,21 @@ html #parent-interface-open .parent-interface-title{
   display:block;width:max-content;max-width:100%!important;
   white-space:normal!important;text-wrap:initial!important;
   color:var(--frost-white)!important;
-  font-size:clamp(2.1rem,5.25vw,4.35rem)!important;
-  line-height:.91!important;letter-spacing:-.075em!important;
-  font-weight:950!important;
-  text-shadow:0 2px 0 rgba(237,242,250,.08),0 14px 34px rgba(0,0,0,.28);
+  font-size:clamp(2.6rem,6.1vw,5rem)!important;
+  line-height:.88!important;letter-spacing:-.078em!important;
+  font-weight:950!important;-webkit-text-stroke:.85px currentColor;
+  text-shadow:0 2px 0 rgba(237,242,250,.1),0 16px 38px rgba(0,0,0,.34);
 }
 html #parent-interface-open .parent-interface-title-line{display:block;white-space:nowrap}
-html #parent-interface-open .parent-interface-title-line--second{
-  padding-left:1.38em;
-}
+html #parent-interface-open .parent-interface-title-line--second{padding-left:1.25em}
 html #parent-interface-open .parent-interface-subtitle{
   display:block!important;width:max-content;max-width:100%;
-  margin-top:18px!important;padding:0!important;
-  color:var(--glacier-blue)!important;
-  font-size:clamp(.92rem,1.28vw,1.12rem)!important;
-  font-weight:950!important;line-height:1.08!important;
-  letter-spacing:.045em!important;
-  text-shadow:0 0 22px rgba(92,169,235,.14);
+  margin-top:16px!important;padding:0!important;
+  color:#69b8ff!important;
+  font-size:clamp(1.08rem,1.55vw,1.28rem)!important;
+  font-weight:950!important;-webkit-text-stroke:.48px currentColor;
+  line-height:1.04!important;letter-spacing:.025em!important;
+  text-shadow:0 0 24px rgba(92,169,235,.2);
 }
 html #parent-interface-open .parent-interface-subtitle::before{display:none!important;content:none!important}
 html #parent-interface-open .parent-interface-description{
@@ -2324,13 +2322,15 @@ html #parent-interface-open .parent-interface-entry-meta{
 @media(max-width:760px){
   html #parent-interface-open .parent-interface-copy{max-width:100%;transform:translateY(15px)}
   html #parent-interface-open .parent-interface-title{
-    font-size:clamp(1.85rem,7.2vw,2.55rem)!important;
-    letter-spacing:-.072em!important;line-height:.92!important;
+    font-size:clamp(2.35rem,9.1vw,3.8rem)!important;
+    letter-spacing:-.078em!important;line-height:.88!important;
+    -webkit-text-stroke:.85px currentColor;
   }
-  html #parent-interface-open .parent-interface-title-line--second{padding-left:1.38em}
+  html #parent-interface-open .parent-interface-title-line--second{padding-left:1.25em}
   html #parent-interface-open .parent-interface-subtitle{
-    margin-top:14px!important;font-size:clamp(.82rem,3.8vw,.98rem)!important;
-    letter-spacing:.035em!important;line-height:1.05!important;
+    margin-top:13px!important;font-size:clamp(.98rem,4.1vw,1.22rem)!important;
+    letter-spacing:.015em!important;line-height:1.04!important;
+    -webkit-text-stroke:.48px currentColor;
   }
   html #parent-interface-open .parent-interface-description{
     left:17px!important;bottom:22px!important;
@@ -2341,9 +2341,9 @@ html #parent-interface-open .parent-interface-entry-meta{
   html #parent-interface-open .parent-interface-entry-cta{min-height:43px;padding:10px 11px;font-size:.46rem}
 }
 @media(max-width:380px){
-  html #parent-interface-open .parent-interface-title{font-size:1.7rem!important}
-  html #parent-interface-open .parent-interface-title-line--second{padding-left:1.32em}
-  html #parent-interface-open .parent-interface-subtitle{font-size:.78rem!important}
+  html #parent-interface-open .parent-interface-title{font-size:2.15rem!important}
+  html #parent-interface-open .parent-interface-title-line--second{padding-left:1.2em}
+  html #parent-interface-open .parent-interface-subtitle{font-size:.9rem!important}
   html #parent-interface-open .parent-interface-description{
     width:calc(100% - 138px)!important;max-width:calc(100% - 138px)!important;
     font-size:.66rem!important;
