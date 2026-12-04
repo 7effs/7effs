@@ -2275,7 +2275,7 @@ html #parent-interface-open:focus-visible{outline:2px solid var(--frost-white);o
 }
 </style>
 <style id="jaye-parent-workspace-heading-v2">
-/* Parent Workspace: left-aligned title and subtitle; descriptor stays at the lower-left. */
+/* Parent Workspace: weighted two-line heading; descriptor anchored to the card itself. */
 html #parent-interface-open .parent-interface-entry-head{
   width:100%!important;min-height:0!important;gap:0!important;padding:0!important;
 }
@@ -2288,21 +2288,21 @@ html #parent-interface-open .parent-interface-title{
   display:block;max-width:100%!important;width:max-content;
   white-space:nowrap;text-wrap:nowrap;
   font-size:clamp(2rem,5.1vw,4.2rem)!important;
-  line-height:1!important;letter-spacing:-.065em!important;font-weight:760!important;
+  line-height:1!important;letter-spacing:-.065em!important;font-weight:850!important;
 }
 html #parent-interface-open .parent-interface-subtitle{
   display:block;max-width:420px;margin-top:13px!important;
-  color:rgba(237,242,250,.72)!important;
-  font-size:clamp(.78rem,1.05vw,.94rem)!important;
-  line-height:1.5!important;letter-spacing:.01em;
+  color:rgba(237,242,250,.82)!important;
+  font-size:clamp(.82rem,1.12vw,1rem)!important;
+  font-weight:700!important;line-height:1.35!important;letter-spacing:.075em;
 }
 html #parent-interface-open .parent-interface-description{
   position:absolute!important;left:clamp(26px,4.2vw,58px)!important;
   bottom:clamp(27px,4vw,48px)!important;
-  width:min(42%,300px)!important;max-width:42%!important;
-  margin:0!important;color:rgba(237,242,250,.78)!important;
-  font-size:clamp(.72rem,.95vw,.86rem)!important;line-height:1.55!important;
-  letter-spacing:.015em;
+  width:min(42%,300px)!important;max-width:calc(100% - 190px)!important;
+  margin:0!important;color:rgba(237,242,250,.82)!important;
+  font-size:clamp(.76rem,1vw,.9rem)!important;font-weight:600!important;
+  line-height:1.45!important;letter-spacing:.015em;
 }
 html #parent-interface-open .parent-interface-entry-meta{
   position:absolute!important;right:clamp(18px,3.2vw,42px)!important;
@@ -2315,18 +2315,22 @@ html #parent-interface-open .parent-interface-entry-meta{
     font-size:clamp(1.8rem,7.1vw,2.45rem)!important;
   }
   html #parent-interface-open .parent-interface-subtitle{
-    max-width:270px;margin-top:9px!important;font-size:.72rem!important;
+    max-width:270px;margin-top:9px!important;font-size:.76rem!important;
   }
   html #parent-interface-open .parent-interface-description{
-    left:17px!important;bottom:22px!important;width:38%!important;max-width:38%!important;
-    font-size:.68rem!important;line-height:1.5!important;
+    left:17px!important;bottom:22px!important;
+    width:calc(100% - 150px)!important;max-width:calc(100% - 150px)!important;
+    font-size:.7rem!important;line-height:1.4!important;
   }
   html #parent-interface-open .parent-interface-entry-meta{right:14px!important;bottom:14px!important}
   html #parent-interface-open .parent-interface-entry-cta{min-height:43px;padding:10px 11px;font-size:.46rem}
 }
 @media(max-width:380px){
   html #parent-interface-open .parent-interface-title{font-size:1.65rem!important}
-  html #parent-interface-open .parent-interface-description{width:36%!important;max-width:36%!important;font-size:.63rem!important}
+  html #parent-interface-open .parent-interface-description{
+    width:calc(100% - 138px)!important;max-width:calc(100% - 138px)!important;
+    font-size:.66rem!important;
+  }
   html #parent-interface-open .parent-interface-entry-cta{padding:9px 8px;font-size:.43rem}
 }
 </style>
@@ -6278,10 +6282,10 @@ if(!ready()){var mo=new MutationObserver(function(){if(ready())mo.disconnect()})
 <span class="parent-interface-copy">
 <span class="parent-interface-eyebrow" aria-hidden="true"></span>
 <span class="parent-interface-title">Parent Workspace</span>
-<span class="parent-interface-subtitle">A unified space for your connected systems.</span>
+<span class="parent-interface-subtitle">CONNECTED SYSTEMS</span>
+</span>
 </span>
 <span class="parent-interface-description">Two systems. One workspace.</span>
-</span>
 <span class="parent-interface-entry-meta">
 
 <span class="parent-interface-entry-cta">OPEN PARENT SPACE <span aria-hidden="true"></span></span>
