@@ -2274,6 +2274,55 @@ html #parent-interface-open:focus-visible{outline:2px solid var(--frost-white);o
  html #parent-interface-open .parent-interface-title{font-size:1.72rem!important}
 }
 </style>
+<style id="jaye-parent-workspace-heading-v1">
+/* Parent Workspace: compact left-aligned title, with the two-system line anchored low. */
+html #parent-interface-open .parent-interface-entry-head{
+  width:100%!important;min-height:0!important;gap:0!important;padding:0!important;
+}
+html #parent-interface-open .parent-interface-mark,
+html #parent-interface-open .parent-interface-eyebrow{display:none!important}
+html #parent-interface-open .parent-interface-copy{display:block!important;width:100%;max-width:100%}
+html #parent-interface-open .parent-interface-title{
+  display:flex;align-items:center;gap:13px;max-width:100%!important;
+  white-space:nowrap;text-wrap:nowrap;
+  font-size:clamp(2rem,5.1vw,4.2rem)!important;
+  line-height:1!important;letter-spacing:-.065em!important;font-weight:760!important;
+}
+html #parent-interface-open .parent-interface-title::before{
+  content:"";display:block;flex:0 0 10px;width:10px;height:10px;
+  border-radius:50%;background:#32c66b;box-shadow:0 0 13px rgba(50,198,107,.32);
+}
+html #parent-interface-open .parent-interface-description{
+  position:absolute!important;left:clamp(26px,4.2vw,58px)!important;
+  bottom:clamp(27px,4vw,48px)!important;
+  width:min(42%,300px)!important;max-width:42%!important;
+  margin:0!important;color:rgba(237,242,250,.78)!important;
+  font-size:clamp(.72rem,.95vw,.86rem)!important;line-height:1.55!important;
+  letter-spacing:.015em;
+}
+html #parent-interface-open .parent-interface-entry-meta{
+  position:absolute!important;right:clamp(18px,3.2vw,42px)!important;
+  bottom:clamp(17px,2.8vw,34px)!important;width:auto!important;
+  margin:0!important;padding:0!important;
+}
+@media(max-width:760px){
+  html #parent-interface-open .parent-interface-title{
+    gap:10px;font-size:clamp(1.8rem,7.1vw,2.45rem)!important;
+  }
+  html #parent-interface-open .parent-interface-title::before{flex-basis:8px;width:8px;height:8px}
+  html #parent-interface-open .parent-interface-description{
+    left:17px!important;bottom:22px!important;width:38%!important;max-width:38%!important;
+    font-size:.68rem!important;line-height:1.5!important;
+  }
+  html #parent-interface-open .parent-interface-entry-meta{right:14px!important;bottom:14px!important}
+  html #parent-interface-open .parent-interface-entry-cta{min-height:43px;padding:10px 11px;font-size:.46rem}
+}
+@media(max-width:380px){
+  html #parent-interface-open .parent-interface-title{font-size:1.65rem!important;gap:8px}
+  html #parent-interface-open .parent-interface-description{width:36%!important;max-width:36%!important;font-size:.63rem!important}
+  html #parent-interface-open .parent-interface-entry-cta{padding:9px 8px;font-size:.43rem}
+}
+</style>
 </head>
 <body>
 <a class="jaye-skip-link" href="#jaye-main">Skip to main content</a>
@@ -6220,9 +6269,9 @@ if(!ready()){var mo=new MutationObserver(function(){if(ready())mo.disconnect()})
 <span class="parent-interface-entry-head">
 <span aria-hidden="true" class="parent-interface-mark"><span class="parent-interface-mark-core">✦</span></span>
 <span class="parent-interface-copy">
-<span class="parent-interface-eyebrow">JAYÉ ARCHIVE / PRIVATE INTERFACE</span>
-<span class="parent-interface-title">Your Private Workspace</span>
-<span class="parent-interface-description">Two systems. One dedicated workspace.</span>
+<span class="parent-interface-eyebrow" aria-hidden="true"></span>
+<span class="parent-interface-title">Parent Workspace</span>
+<span class="parent-interface-description">Two systems. One workspace.</span>
 </span>
 
 </span>
