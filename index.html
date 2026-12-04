@@ -2306,6 +2306,14 @@ html #parent-interface-open .parent-interface-subtitle{
   text-shadow:0 0 24px rgba(92,169,235,.2);
 }
 html #parent-interface-open .parent-interface-subtitle::before{display:none!important;content:none!important}
+
+html #parent-interface-open .parent-interface-star-art{
+  display:block;width:clamp(145px,19vw,190px);height:clamp(116px,15vw,150px);
+  margin:2px 0 0 12px;overflow:visible;transform:rotate(-5deg);
+  filter:drop-shadow(0 16px 24px rgba(4,16,34,.38));
+}
+html #parent-interface-open .parent-interface-star-art svg{display:block;width:100%;height:100%;overflow:visible}
+
 html #parent-interface-open .parent-interface-description{
   position:absolute!important;left:clamp(26px,4.2vw,58px)!important;
   bottom:clamp(27px,4vw,48px)!important;
@@ -6300,6 +6308,33 @@ if(!ready()){var mo=new MutationObserver(function(){if(ready())mo.disconnect()})
 <span class="parent-interface-eyebrow" aria-hidden="true"></span>
 <span class="parent-interface-title"><span class="parent-interface-title-line parent-interface-title-line--first">Parent&#8217;s</span><span class="parent-interface-title-line parent-interface-title-line--second">Workspace</span></span>
 <span class="parent-interface-subtitle">A SHARED ENVIRONMENT</span>
+<span class="parent-interface-star-art" aria-hidden="true">
+<svg viewBox="0 0 240 190" role="presentation" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="pw-star-glass" x1="34" y1="18" x2="194" y2="174" gradientUnits="userSpaceOnUse"><stop stop-color="#F2FAFF" stop-opacity=".94"/><stop offset=".22" stop-color="#A9D9FF" stop-opacity=".68"/><stop offset=".52" stop-color="#315F91" stop-opacity=".48"/><stop offset=".78" stop-color="#142B50" stop-opacity=".88"/><stop offset="1" stop-color="#D9F0FF" stop-opacity=".7"/></linearGradient>
+  <linearGradient id="pw-star-side" x1="40" y1="20" x2="196" y2="174" gradientUnits="userSpaceOnUse"><stop stop-color="#B9E4FF" stop-opacity=".78"/><stop offset=".5" stop-color="#142B50"/><stop offset="1" stop-color="#071321"/></linearGradient>
+  <linearGradient id="pw-star-facet" x1="80" y1="30" x2="156" y2="155" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF" stop-opacity=".8"/><stop offset=".48" stop-color="#8FCFFF" stop-opacity=".24"/><stop offset="1" stop-color="#142B50" stop-opacity=".12"/></linearGradient>
+  <filter id="pw-star-glow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<path d="M116 8 145 64 207 74 162 119 173 181 116 151 59 181 70 119 25 74 87 64Z" fill="#3978B4" opacity=".3" filter="url(#pw-star-glow)"/>
+<g transform="matrix(1 .13 -.2 .91 25 8)">
+  <path d="M116 24 145 80 207 90 162 135 173 197 116 167 59 197 70 135 25 90 87 80Z" fill="url(#pw-star-side)" stroke="#B9E4FF" stroke-opacity=".46" stroke-width="2"/>
+  <path d="M116 8 145 64 207 74 162 119 173 181 116 151 59 181 70 119 25 74 87 64Z" fill="url(#pw-star-glass)" stroke="#E7F7FF" stroke-opacity=".88" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M116 8 116 151 87 64Z" fill="#F3FBFF" fill-opacity=".34"/>
+  <path d="M116 8 145 64 116 151Z" fill="#C8EAFF" fill-opacity=".25"/>
+  <path d="M145 64 207 74 116 151Z" fill="#FFFFFF" fill-opacity=".12"/>
+  <path d="M207 74 162 119 116 151Z" fill="#142B50" fill-opacity=".3"/>
+  <path d="M162 119 173 181 116 151Z" fill="#071B35" fill-opacity=".34"/>
+  <path d="M116 151 59 181 70 119Z" fill="#173B64" fill-opacity=".2"/>
+  <path d="M70 119 25 74 116 151Z" fill="#E4F5FF" fill-opacity=".13"/>
+  <path d="M87 64 116 8 145 64 207 74" fill="none" stroke="#FFFFFF" stroke-opacity=".78" stroke-width="2" stroke-linecap="round"/>
+  <path d="M25 74 70 119 59 181" fill="none" stroke="#9DD8FF" stroke-opacity=".62" stroke-width="1.5"/>
+  <path d="M116 8 116 151 173 181" fill="none" stroke="#FFFFFF" stroke-opacity=".34" stroke-width="1.2"/>
+</g>
+<path d="M52 45 82 34" stroke="#FFFFFF" stroke-opacity=".58" stroke-width="2" stroke-linecap="round"/>
+<path d="M182 149 196 136" stroke="#8FCFFF" stroke-opacity=".48" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+</span>
 </span>
 </span>
 <span class="parent-interface-description">Two systems. One workspace.</span>
