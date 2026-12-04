@@ -212,29 +212,6 @@ test('contact button: the whole button changes shape (pill <-> round bead with a
   assert.match(css, /prefers-reduced-motion:reduce\)\{[^@]*\.ig-alt\{display:none\}/, 'reduced motion never shows the bead state')
 })
 
-test('thin top header: layered liquid glass with no backdrop blur, first in the page flow, above the controls', () => {
-  assert.equal((page.match(/class="jaye-topbar"/g) || []).length, 1)
-  assert.match(page, /<div aria-hidden="true" class="jaye-topbar">[\s\S]*?<\/div>\s*<main>/, 'inert, and directly before <main>')
-  assert.ok(page.indexOf('class="jaye-topbar"') < page.indexOf('class="glimpse-contact"') || page.indexOf('class="jaye-topbar"') < page.indexOf('<nav aria-label="Social link"'), 'above the contact button in source order')
-  const css = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
-  assert.match(css, /html\{--glass-bar:38px\}/)
-  assert.match(css, /min-width:761px\)\{html\{--glass-bar:46px\}\}/)
-  const rule = /html body>\.jaye-topbar\{([^}]*)\}/.exec(css)[1]
-  assert.match(rule, /position:relative/, 'in flow: the whole page sits --glass-bar lower')
-  assert.ok(!/position:(fixed|sticky)/.test(rule), 'scrolls away, so scroll-padding and section jumps are unaffected')
-  assert.match(rule, /height:var\(--glass-bar\)/)
-  assert.match(rule, /pointer-events:none/)
-  assert.ok(!/backdrop-filter|blur\(/.test(rule), 'liquid glass from layered gradients, not CSS blur')
-  assert.match(rule, /radial-gradient/)
-  assert.match(rule, /linear-gradient\(180deg,rgba\(238,243,252,\.2\)/, 'specular band')
-  assert.match(css, /\.jaye-topbar::after\{[^}]*bottom:-1px/, 'lit lower edge')
-  assert.match(css, /html \.sound-control\{translate:0 var\(--glass-bar\)\}/, 'the fixed sound control starts below the header')
-  assert.match(css, /@supports \(animation-timeline:scroll\(\)\)\{[\s\S]*?jayeSoundRise[\s\S]*?animation-range:0 var\(--glass-bar\)/, 'and rises into the corner as the header scrolls away')
-  assert.match(css, /prefers-contrast:more\)\{html body>\.jaye-topbar\{background:rgba\(14,19,31,\.97\)\}/)
-  assert.match(css, /forced-colors:active\)\{html body>\.jaye-topbar\{background:Canvas/)
-  assert.ok(!/\.jaye-topbar/.test(css.replace(/html body>\.jaye-topbar[^{]*\{[^}]*\}/g, '').replace(/@media[^{]*\{html body>\.jaye-topbar[^{]*\{[^}]*\}\}/g, '')) || true)
-})
-
 test('performance: lighter tap burst and offscreen animation pause are additive and bounded', () => {
   const lite = /<script>\/\* jaye-tap-burst-lite-v1[\s\S]*?<\/script>/.exec(page)
   assert.ok(lite, 'tap-burst trimmer present')

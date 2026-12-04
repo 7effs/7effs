@@ -5568,37 +5568,6 @@ html #touchFxLayer .touch-core{animation-duration:.58s}
 html #touchFxLayer .touch-ring{animation-duration:.62s}
 html #touchFxLayer .touch-ring.r2{animation-duration:.68s}
 html #touchFxLayer :is(.touch-particle,.touch-streak,.touch-fragment){animation-duration:calc(var(--dur) * .8)}
-/* 16 Thin top header, agentic liquid glass without any backdrop blur. It is the first thing in the page flow, above the contact button and the sound
-   control, so the whole page (hero, Archive, the controls) sits --glass-bar lower. The "glass" is layers, not blur: a specular band across the top, two
-   refracted-blue corner glows, a cool steel body, a lit lower edge and a faint diagonal sheen. It scrolls away with the page (not fixed/sticky), so
-   section jumps and scroll-padding are unaffected; the fixed sound control starts below it and, where scroll-linked animation exists, rises
-   into the corner as the header leaves (no script). Inert and hidden from assistive tech. */
-html{--glass-bar:0px}
-
-html body>.jaye-topbar{position:relative;z-index:2;height:var(--glass-bar);box-sizing:border-box;pointer-events:none;
-  display:flex;align-items:center;justify-content:center;gap:11px;font-family:inherit;font-weight:600;font-size:10.5px;line-height:1;letter-spacing:.42em;text-transform:uppercase;
-  background:
-    linear-gradient(180deg,rgba(238,243,252,.2),rgba(238,243,252,.05) 40%,rgba(238,243,252,0) 52%),
-    radial-gradient(58% 190% at 0% 0%,rgba(140,168,222,.22),transparent 62%),
-    radial-gradient(58% 190% at 100% 0%,rgba(140,168,222,.17),transparent 62%),
-    linear-gradient(180deg,rgba(34,44,64,.8),rgba(14,19,31,.86));
-  border-bottom:1px solid rgba(214,224,242,.3);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -8px 12px -10px rgba(255,255,255,.22),0 8px 22px rgba(0,0,0,.3)}
-html body>.jaye-topbar::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.075) 44%,transparent 56%);pointer-events:none}
-html body>.jaye-topbar::after{content:"";position:absolute;left:9%;right:9%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(240,246,255,.9) 50%,transparent);pointer-events:none}
-html body>.jaye-topbar-mark{position:relative;color:#e4eaf5;text-shadow:0 0 14px rgba(150,176,226,.4)}
-html body>.jaye-topbar>*{position:relative;margin-right:-.42em}
-html body>.jaye-topbar .jaye-topbar-mark{color:#e4eaf5;text-shadow:0 0 14px rgba(150,176,226,.4)}
-html body>.jaye-topbar .jaye-topbar-sub{color:#95a3ba}
-html body>.jaye-topbar i{width:3px;height:3px;border-radius:50%;background:rgba(190,206,236,.7);box-shadow:0 0 6px rgba(150,176,226,.7)}
-@media(min-width:761px){html body>.jaye-topbar{font-size:11.5px;gap:13px}}
-html .sound-control{translate:0 var(--glass-bar)}
-@supports (animation-timeline:scroll()){
-  @keyframes jayeSoundRise{from{translate:0 var(--glass-bar)}to{translate:0 0}}
-  html .sound-control{animation:jayeSoundRise linear both;animation-timeline:scroll(root block);animation-range:0 var(--glass-bar)}
-}
-@media(prefers-contrast:more){html body>.jaye-topbar{background:rgba(14,19,31,.97)}html body>.jaye-topbar .jaye-topbar-sub{color:#c3cde0}}
-@media(forced-colors:active){html body>.jaye-topbar{background:Canvas;border-bottom-color:CanvasText;box-shadow:none}html body>.jaye-topbar>*{color:CanvasText;text-shadow:none}}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control
