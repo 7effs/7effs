@@ -228,3 +228,17 @@ test('performance: lighter tap burst and offscreen animation pause are additive 
   const css = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
   assert.match(css, /#touchFxLayer \.touch-streak\{box-shadow:none\}/)
 })
+
+test('scroll hardening: a swipe that starts on the Baew bubble passes to the page, and an Archive view keeps its scroll position while the pages are re-measured', () => {
+  const css = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
+  assert.match(css, /html \.strobi-bubble \.bubble-scroll\{overscroll-behavior:auto\}/)
+  const js = /<script>\/\* jaye-archive-scroll-hold-v1[\s\S]*?<\/script>/.exec(page)
+  assert.ok(js, 'scroll-hold script present')
+  const code = js[0].replace(/\/\*[\s\S]*?\*\//g, '')
+  assert.match(code, /data-archive-view/)
+  assert.match(code, /indexOf\('interface-'\)===0/, 'only while an Archive view is open')
+  assert.match(code, /addEventListener\('resize'/)
+  assert.match(code, /style\.minHeight=Math\.ceil\(d\.documentElement\.scrollHeight\)/, 'holds the current document height')
+  assert.match(code, /setTimeout\(release,600\)/, 'and lets go again after the re-measure')
+  assert.ok(!/scrollTo|scrollIntoView|requestAnimationFrame|setInterval/.test(code), 'it never moves the page itself')
+})

@@ -5568,6 +5568,9 @@ html #touchFxLayer .touch-core{animation-duration:.58s}
 html #touchFxLayer .touch-ring{animation-duration:.62s}
 html #touchFxLayer .touch-ring.r2{animation-duration:.68s}
 html #touchFxLayer :is(.touch-particle,.touch-streak,.touch-fragment){animation-duration:calc(var(--dur) * .8)}
+/* 16 Scroll that starts on the open Baew bubble: the bubble's text box is a scroll container with overscroll-behavior:contain, so a swipe that began on it
+   was swallowed (the browser took the gesture, nothing moved) even when the text did not overflow. Let the swipe pass on to the page. */
+html .strobi-bubble .bubble-scroll{overscroll-behavior:auto}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control
@@ -5683,6 +5686,21 @@ hosts=next;next.forEach(function(l,h){io.observe(h)})}
 function go(){if(started)return;started=true;setTimeout(scan,600);setTimeout(scan,3500);var d=0;addEventListener("scroll",function(){clearTimeout(d);d=setTimeout(scan,500)},{passive:true,once:true})}
 function ready(){if(root.classList.contains("jaye-intro-active"))return false;go();return true}
 if(!ready()){var mo=new MutationObserver(function(){if(ready())mo.disconnect()});mo.observe(root,{attributes:true,attributeFilter:["class"]})}})();</script>
+<script>/* jaye-archive-scroll-hold-v1: inside an Archive view the paged-book layer re-measures its pages whenever the window is resized (on a phone: every
+time the address bar slides away or back while you scroll). To measure it briefly collapses the page height, and the browser clamps the scroll position to
+the shorter page - so a little scroll down was thrown back up when the finger lifted. This keeps the document at its current height for the half second
+the measuring takes (min-height on <body>, nothing is moved or re-laid out), so the scroll position survives. Only while an Archive view is open. */
+(function(){try{
+var d=document,b=d.body,t=0,saved=null;
+function open(){var v=b.getAttribute('data-archive-view');return !!v&&v.indexOf('interface-')===0}
+function release(){t=0;if(saved!==null){b.style.minHeight=saved;saved=null}}
+addEventListener('resize',function(){
+  if(!open())return;
+  if(saved===null)saved=b.style.minHeight;
+  b.style.minHeight=Math.ceil(d.documentElement.scrollHeight)+'px';
+  clearTimeout(t);t=setTimeout(release,600);
+},{passive:true});
+}catch(e){}})();</script>
 
 <header aria-labelledby="jaye-wordmark" class="hero hero-section artifact-hero" id="archive-home">
 <div aria-hidden="true" class="hero-coordinate-line"><span>FIELD ARCHIVE</span><i></i><span>07 / 09</span><i></i><span>LIVE RECORD</span></div>
