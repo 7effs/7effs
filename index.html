@@ -2218,6 +2218,62 @@ body>main>#archiveInterfaces.archive-interface-launcher{
   body>main>#archiveInterfaces.archive-interface-launcher{margin-top:68.2px!important}
 }
 </style>
+<style id="jaye-parent-entry-and-archive-gap-v2">
+/* A visible, measurable separation between the homepage and the Archive gateway. */
+html body>main{display:flow-root!important}
+html body>main>#archiveInterfaces.archive-interface-launcher{
+  margin-block-start:clamp(112px,14vw,190px)!important;
+}
+@media(max-width:680px){
+  html body>main>#archiveInterfaces.archive-interface-launcher{margin-block-start:92px!important}
+}
+/* Give Parent Space a clear section heading and a genuinely substantial entry surface. */
+html #parent-interface-entry-wrap{margin-block:clamp(94px,11vw,154px)!important}
+html #parent-interface-entry-wrap::before{
+  content:"PARENT SPACE / 12—13";
+  display:block;
+  margin:0 0 17px;
+  color:var(--titanium-silver);
+  font:600 .58rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.2em;
+}
+html #parent-interface-open.parent-interface-entry{
+  min-height:clamp(590px,58vw,760px)!important;
+}
+html #parent-interface-open .parent-interface-title{
+  max-width:720px;
+  font-size:clamp(2.8rem,5.8vw,6rem)!important;
+  line-height:.9!important;
+}
+html #parent-interface-open .parent-interface-entry-cta{
+  min-height:46px;
+  padding:13px 16px;
+  border:1px solid rgba(196,203,212,.48);
+  background:rgba(7,9,13,.5);
+  letter-spacing:.16em;
+}
+html #parent-interface-open:hover .parent-interface-entry-cta,
+html #parent-interface-open:focus-visible .parent-interface-entry-cta{
+  border-color:rgba(237,242,250,.82);
+  background:rgba(196,203,212,.12);
+}
+html #parent-interface-open:focus-visible{
+  outline:2px solid var(--frost-white);
+  outline-offset:5px;
+}
+@media(max-width:880px){
+  html #parent-interface-open.parent-interface-entry{min-height:410px!important}
+  html #parent-interface-open .parent-interface-title{font-size:clamp(2.35rem,8.8vw,4rem)!important}
+}
+@media(max-width:480px){
+  html #parent-interface-entry-wrap{margin-block:78px!important}
+  html #parent-interface-entry-wrap::before{margin-bottom:13px;font-size:.52rem}
+  html #parent-interface-open.parent-interface-entry{min-height:365px!important;padding:22px 17px 19px!important}
+}
+@media(max-width:360px){
+  html #parent-interface-open.parent-interface-entry{min-height:345px!important}
+}
+</style>
 </head>
 <body>
 <a class="jaye-skip-link" href="#jaye-main">Skip to main content</a>
