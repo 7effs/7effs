@@ -2275,7 +2275,7 @@ html #parent-interface-open:focus-visible{outline:2px solid var(--frost-white);o
 }
 </style>
 <style id="jaye-parent-workspace-heading-v2">
-/* Parent Workspace: weighted two-line heading; descriptor anchored to the card itself. */
+/* Parent Workspace: editorial hierarchy with a lower-set title and architectural secondary line. */
 html #parent-interface-open .parent-interface-entry-head{
   width:100%!important;min-height:0!important;gap:0!important;padding:0!important;
 }
@@ -2283,18 +2283,28 @@ html #parent-interface-open .parent-interface-mark,
 html #parent-interface-open .parent-interface-eyebrow{display:none!important}
 html #parent-interface-open .parent-interface-copy{
   display:block!important;width:100%;max-width:72%;
+  transform:translateY(clamp(18px,2.6vw,34px));
 }
 html #parent-interface-open .parent-interface-title{
   display:block;max-width:100%!important;width:max-content;
   white-space:nowrap;text-wrap:nowrap;
-  font-size:clamp(2rem,5.1vw,4.2rem)!important;
-  line-height:1!important;letter-spacing:-.065em!important;font-weight:850!important;
+  color:var(--frost-white)!important;
+  font-size:clamp(2.1rem,5.25vw,4.35rem)!important;
+  line-height:.98!important;letter-spacing:-.072em!important;
+  font-weight:900!important;
+  text-shadow:0 2px 0 rgba(237,242,250,.08),0 14px 34px rgba(0,0,0,.28);
 }
 html #parent-interface-open .parent-interface-subtitle{
-  display:block;max-width:420px;margin-top:13px!important;
-  color:rgba(237,242,250,.82)!important;
-  font-size:clamp(.82rem,1.12vw,1rem)!important;
-  font-weight:700!important;line-height:1.35!important;letter-spacing:.075em;
+  display:flex!important;align-items:center;gap:13px;
+  max-width:460px;margin-top:17px!important;
+  color:rgba(237,242,250,.88)!important;
+  font-size:clamp(.78rem,1.02vw,.96rem)!important;
+  font-weight:780!important;line-height:1.25!important;
+  letter-spacing:.145em!important;
+}
+html #parent-interface-open .parent-interface-subtitle::before{
+  content:"";display:block;flex:0 0 clamp(25px,3.2vw,42px);
+  height:2px;background:linear-gradient(90deg,var(--glacier-blue),rgba(196,203,212,.35));
 }
 html #parent-interface-open .parent-interface-description{
   position:absolute!important;left:clamp(26px,4.2vw,58px)!important;
@@ -2310,13 +2320,16 @@ html #parent-interface-open .parent-interface-entry-meta{
   margin:0!important;padding:0!important;
 }
 @media(max-width:760px){
-  html #parent-interface-open .parent-interface-copy{max-width:100%}
+  html #parent-interface-open .parent-interface-copy{max-width:100%;transform:translateY(15px)}
   html #parent-interface-open .parent-interface-title{
-    font-size:clamp(1.8rem,7.1vw,2.45rem)!important;
+    font-size:clamp(1.85rem,7.2vw,2.55rem)!important;
+    letter-spacing:-.068em!important;
   }
   html #parent-interface-open .parent-interface-subtitle{
-    max-width:270px;margin-top:9px!important;font-size:.76rem!important;
+    max-width:270px;margin-top:12px!important;gap:9px;
+    font-size:.73rem!important;letter-spacing:.12em!important;
   }
+  html #parent-interface-open .parent-interface-subtitle::before{flex-basis:22px;height:2px}
   html #parent-interface-open .parent-interface-description{
     left:17px!important;bottom:22px!important;
     width:calc(100% - 150px)!important;max-width:calc(100% - 150px)!important;
@@ -2326,7 +2339,7 @@ html #parent-interface-open .parent-interface-entry-meta{
   html #parent-interface-open .parent-interface-entry-cta{min-height:43px;padding:10px 11px;font-size:.46rem}
 }
 @media(max-width:380px){
-  html #parent-interface-open .parent-interface-title{font-size:1.65rem!important}
+  html #parent-interface-open .parent-interface-title{font-size:1.7rem!important}
   html #parent-interface-open .parent-interface-description{
     width:calc(100% - 138px)!important;max-width:calc(100% - 138px)!important;
     font-size:.66rem!important;
@@ -6281,8 +6294,8 @@ if(!ready()){var mo=new MutationObserver(function(){if(ready())mo.disconnect()})
 <span aria-hidden="true" class="parent-interface-mark"><span class="parent-interface-mark-core">✦</span></span>
 <span class="parent-interface-copy">
 <span class="parent-interface-eyebrow" aria-hidden="true"></span>
-<span class="parent-interface-title">Parent Workspace</span>
-<span class="parent-interface-subtitle">CONNECTED SYSTEMS</span>
+<span class="parent-interface-title">Parent&#8217;s Workspace</span>
+<span class="parent-interface-subtitle">A SHARED ENVIRONMENT</span>
 </span>
 </span>
 <span class="parent-interface-description">Two systems. One workspace.</span>
