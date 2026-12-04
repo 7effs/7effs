@@ -2227,51 +2227,38 @@ html body>main>#archiveInterfaces.archive-interface-launcher{
 @media(max-width:680px){
   html body>main>#archiveInterfaces.archive-interface-launcher{margin-block-start:92px!important}
 }
-/* Give Parent Space a clear section heading and a genuinely substantial entry surface. */
-html #parent-interface-entry-wrap{margin-block:clamp(94px,11vw,154px)!important}
-html #parent-interface-entry-wrap::before{
-  content:"PARENT SPACE / 12—13";
-  display:block;
-  margin:0 0 17px;
-  color:var(--titanium-silver);
-  font:600 .58rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  letter-spacing:.2em;
+/* Parent Space: real section introduction, compact portal card, clear bottom-anchored action. */
+html #parent-interface-entry-wrap{margin-block:clamp(76px,9vw,116px)!important}
+html .parent-entry-intro{margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid rgba(137,150,170,.24)}
+html .parent-entry-intro-kicker{display:block;margin-bottom:11px;color:var(--titanium-silver);font:600 .58rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.2em}
+html .parent-entry-intro h2{margin:0;color:var(--frost-white);font-size:clamp(2.8rem,6.4vw,5.4rem);font-weight:620;line-height:.9;letter-spacing:-.075em}
+html .parent-entry-intro p{margin:12px 0 0;color:var(--titanium-silver);font-size:clamp(.82rem,1.1vw,.98rem);line-height:1.6}
+html #parent-interface-open.parent-interface-entry{min-height:clamp(390px,42vw,500px)!important;display:flex!important;flex-direction:column!important}
+html #parent-interface-open .parent-interface-entry-head{min-height:175px;width:min(700px,72%)}
+html #parent-interface-open .parent-interface-title{max-width:560px;font-size:clamp(2.35rem,4.6vw,4.6rem)!important;line-height:.92!important}
+html #parent-interface-open .parent-interface-description{max-width:370px}
+html #parent-interface-open .parent-interface-entry-meta{margin-top:auto!important;padding-top:17px!important}
+html #parent-interface-open .parent-interface-entry-cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:14px 18px;border:1px solid rgba(196,203,212,.58);background:rgba(7,9,13,.62);font-size:.58rem;letter-spacing:.16em}
+html #parent-interface-open:hover .parent-interface-entry-cta,html #parent-interface-open:focus-visible .parent-interface-entry-cta{border-color:rgba(237,242,250,.88);background:rgba(196,203,212,.13)}
+html #parent-interface-open:focus-visible{outline:2px solid var(--frost-white);outline-offset:5px}
+@media(max-width:760px){
+ html #parent-interface-entry-wrap{margin-block:64px 76px!important}
+ html .parent-entry-intro{margin-bottom:17px;padding-bottom:15px}
+ html .parent-entry-intro-kicker{margin-bottom:8px;font-size:.52rem}
+ html .parent-entry-intro h2{font-size:clamp(2.45rem,10vw,3.65rem)}
+ html .parent-entry-intro p{margin-top:8px;font-size:.78rem}
+ html #parent-interface-open.parent-interface-entry{min-height:270px!important;padding:19px 17px 17px!important}
+ html #parent-interface-open .parent-interface-entry-head{width:100%;min-height:0;gap:12px;padding:0 0 12px}
+ html #parent-interface-open .parent-interface-mark{width:39px;height:39px;flex-basis:39px}
+ html #parent-interface-open .parent-interface-mark svg{width:31px;height:31px}
+ html #parent-interface-open .parent-interface-title{max-width:88%;font-size:clamp(1.7rem,7vw,2.5rem)!important;line-height:.98!important}
+ html #parent-interface-open .parent-interface-description{font-size:.73rem}
+ html #parent-interface-open .parent-interface-entry-meta{margin-top:auto!important;padding-top:13px!important}
+ html #parent-interface-open .parent-interface-entry-cta{min-height:46px;padding:12px 14px;font-size:.49rem}
 }
-html #parent-interface-open.parent-interface-entry{
-  min-height:clamp(590px,58vw,760px)!important;
-}
-html #parent-interface-open .parent-interface-title{
-  max-width:720px;
-  font-size:clamp(2.8rem,5.8vw,6rem)!important;
-  line-height:.9!important;
-}
-html #parent-interface-open .parent-interface-entry-cta{
-  min-height:46px;
-  padding:13px 16px;
-  border:1px solid rgba(196,203,212,.48);
-  background:rgba(7,9,13,.5);
-  letter-spacing:.16em;
-}
-html #parent-interface-open:hover .parent-interface-entry-cta,
-html #parent-interface-open:focus-visible .parent-interface-entry-cta{
-  border-color:rgba(237,242,250,.82);
-  background:rgba(196,203,212,.12);
-}
-html #parent-interface-open:focus-visible{
-  outline:2px solid var(--frost-white);
-  outline-offset:5px;
-}
-@media(max-width:880px){
-  html #parent-interface-open.parent-interface-entry{min-height:410px!important}
-  html #parent-interface-open .parent-interface-title{font-size:clamp(2.35rem,8.8vw,4rem)!important}
-}
-@media(max-width:480px){
-  html #parent-interface-entry-wrap{margin-block:78px!important}
-  html #parent-interface-entry-wrap::before{margin-bottom:13px;font-size:.52rem}
-  html #parent-interface-open.parent-interface-entry{min-height:365px!important;padding:22px 17px 19px!important}
-}
-@media(max-width:360px){
-  html #parent-interface-open.parent-interface-entry{min-height:345px!important}
+@media(max-width:380px){
+ html #parent-interface-open.parent-interface-entry{min-height:245px!important;padding:16px 14px 14px!important}
+ html #parent-interface-open .parent-interface-title{font-size:1.62rem!important}
 }
 </style>
 </head>
@@ -6209,6 +6196,11 @@ if(!ready()){var mo=new MutationObserver(function(){if(ready())mo.disconnect()})
 </div>
 </section>
 <div class="parent-interface-entry-wrap" id="parent-interface-entry-wrap">
+<div class="parent-entry-intro">
+<span class="parent-entry-intro-kicker">12—13 / PRIVATE WORKSPACE</span>
+<h2>Parent Space</h2>
+<p>Two systems. One dedicated workspace.</p>
+</div>
 <button aria-controls="parent-space-view" aria-haspopup="dialog" class="parent-interface-entry" id="parent-interface-open" type="button">
 <span aria-hidden="true" class="parent-entry-saturn">
 <span class="saturn-ring saturn-ring-back saturn-ring-a"></span>
@@ -6221,8 +6213,8 @@ if(!ready()){var mo=new MutationObserver(function(){if(ready())mo.disconnect()})
 <span aria-hidden="true" class="parent-interface-mark"><span class="parent-interface-mark-core">✦</span></span>
 <span class="parent-interface-copy">
 <span class="parent-interface-eyebrow">JAYÉ ARCHIVE / PRIVATE INTERFACE</span>
-<span class="parent-interface-title">Enter the Parent Space</span>
-<span class="parent-interface-description">Two systems. One dedicated workspace.</span>
+<span class="parent-interface-title">Private interface</span>
+<span class="parent-interface-description">A dedicated space for your connected systems.</span>
 </span>
 
 </span>
