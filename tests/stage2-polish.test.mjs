@@ -278,3 +278,13 @@ test('artwork performance: Archive and Demi artwork carry no filters on moving c
   const bundle = readFileSync(new URL('../strobi-widget.js', import.meta.url), 'utf8')
   assert.ok(bundle.includes('function Pr(e,t){if(!0)return[];let n=Nr(e,t),'), 'committed bundle: the content scan returns nothing')
 })
+
+test('opening intro: sheens/sweeps (pseudo-elements) are held still behind the overlay, and the Archive orbit loop sleeps until the intro lifts', () => {
+  const css = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
+  const sel = 'html.jaye-intro-active body :not(#jaye-intro-v1):not(#jaye-intro-v1 *)'
+  assert.ok(css.includes(`${sel}::before,${sel}::after{animation-play-state:paused!important}`), 'pseudo-element animations are paused behind the intro')
+  assert.ok(css.includes('html.jaye-intro-active #archiveInterfaces .archive-gateway-art{translate:0 -400vh}'), 'orbit parked while the intro is up (translate only, no layout change)')
+  assert.ok(!/jaye-intro-active #archiveInterfaces \.archive-gateway-art\{[^}]*(display|visibility|height|width|position|margin)/.test(css), 'nothing that changes layout')
+  // the page's own element-level rule that this one completes is still there
+  assert.ok(page.includes('html.jaye-intro-active body :not(#jaye-intro-v1):not(#jaye-intro-v1 *){animation-play-state:paused!important}'))
+})
