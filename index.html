@@ -5575,6 +5575,17 @@ html .strobi-bubble .bubble-scroll{overscroll-behavior:auto}
    instead of a blur(9px) filter (a filter layer that had to be redrawn every time the avatar's paths moved). Same look, one filter pass less. */
 html .strobi-widget .strobi-mascot-wrap::before,html .strobi-widget.bubble-open .strobi-mascot-wrap::before{content:none;display:none}
 html .strobi-widget .mascot-glow{filter:none;inset:calc(2px * var(--baew-avatar-scale,1));background:radial-gradient(circle,rgba(var(--bb,111,163,255),.3) 0,rgba(var(--bb,111,163,255),.17) 44%,rgba(var(--bb,111,163,255),0) 72%)}
+/* 18 Archive and Demi artwork: the same pictures, far cheaper to draw. A filter on a container is recomputed whenever anything inside it changes, and
+   these hold things that move every frame: a drop-shadow(0 28px 38px) wrapped the whole Archive orbit (JS-driven, every frame) and a blur(20px) halo,
+   a drop-shadow(0 20px 36px) sat on the Demi astrolabe SVG whose rings turn all the time, and the Demi core re-blurred a 14 to 26 px drop-shadow on
+   every frame of its 4.6 s float. All of it was soft, low-alpha dark/light glow on a near-black panel. The shadows are dropped, the Archive halo
+   becomes a plain gradient, and the Demi core keeps its float (transform only), which is compositor work. Reduced motion still stills it. */
+html .archive-gateway-art{filter:none}
+html .archive-gateway-art::before{filter:none;inset:0;background:radial-gradient(circle,rgba(196,203,212,.105),rgba(224,227,232,.04) 44%,transparent 72%)}
+html #demi-system .demi-astrolabe-art{filter:none}
+html #demi-system #demiGate .demi-gate-core{filter:none;animation:demiGlassCoreLite 4.6s ease-in-out infinite!important}
+@keyframes demiGlassCoreLite{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.018)}}
+@media(prefers-reduced-motion:reduce){html #demi-system #demiGate .demi-gate-core{animation:none!important}}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control

@@ -189,7 +189,7 @@ const TOKENS = [
 ]
 
 // Baew runtime sources (no build output): src/**, api/**, and the committed strobi-widget.js.
-const BAEW = { src: '40bf9e6dbf8be916', srcFiles: 13, api: '3466aa88b93350d2', apiFiles: 4, widgetJs: 'cd2618de14df5088' }
+const BAEW = { src: '99409cfcd48a53e2', srcFiles: 13, api: '3466aa88b93350d2', apiFiles: 4, widgetJs: '0eca0301649c8691' }
 
 // ---- helper self-tests: prove the guards can fail -------------------------------------------------------------------------------
 test('cssBalance sees a missing parenthesis, a stray closer, and ignores brackets inside strings and comments', () => {

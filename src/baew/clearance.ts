@@ -41,7 +41,12 @@ export type HomeShift = { dx: number; lift: number }
 // Everything on screen Baew's home should not sit on: the controls the idle float already avoids, plus
 // text (line by line, so a paragraph's empty margin does not count), images and icons. Full-screen
 // backgrounds are skipped for the same reason as in getControlBoxes.
+// Page-content clearance is switched off: Baew may rest on top of anything. The scan walked every text node on the page (and read its
+// rects) after each scroll, which was rendering work for no visible gain. Flip to true to bring the dodging back.
+export const PAGE_CLEARANCE = false
+
 export function getContentBoxes(viewWidth: number, viewHeight: number): Box[] {
+  if (!PAGE_CLEARANCE) return []
   const boxes = getControlBoxes(viewWidth, viewHeight)
   const ours = '#strobi-widget-root, #strobi-widget, .restore-strobi, #jaye-background-switch'
   const onScreen = (rect: DOMRect) =>

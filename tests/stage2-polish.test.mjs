@@ -3,6 +3,7 @@
 // the footer a real, safe, 44px link, and the entrance trim only ever acting through the intro's own skip control.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { blocks, cssBalance, loadPage } from './_helpers/page.mjs'
 
 const page = loadPage()
@@ -258,4 +259,22 @@ test('Baew mascot: no tilted orbit ring, halo without a blur filter; tap-burst l
   assert.match(code, /style\.display='none'/)
   assert.match(code, /setTimeout\([\s\S]*?,160\)/, 'comes back 160 ms after scrolling stops')
   assert.ok(!/preventDefault|requestAnimationFrame|setInterval/.test(code))
+})
+
+test('artwork performance: Archive and Demi artwork carry no filters on moving content; Baew does not scan the page for somewhere to dodge', () => {
+  const css = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
+  assert.match(css, /html \.archive-gateway-art\{filter:none\}/, 'no drop-shadow around the whole orbit')
+  const halo = /html \.archive-gateway-art::before\{([^}]*)\}/.exec(css)[1]
+  assert.match(halo, /filter:none/)
+  assert.match(halo, /radial-gradient/)
+  assert.match(css, /html #demi-system \.demi-astrolabe-art\{filter:none\}/)
+  assert.match(css, /html #demi-system #demiGate \.demi-gate-core\{filter:none;animation:demiGlassCoreLite 4\.6s ease-in-out infinite!important\}/)
+  const kf = /@keyframes demiGlassCoreLite\{([\s\S]*?)\}\}/.exec(css)[1]
+  assert.ok(!/filter|box-shadow|blur/.test(kf), 'the Demi core float is transform-only')
+  assert.match(css, /prefers-reduced-motion:reduce\)\{html #demi-system #demiGate \.demi-gate-core\{animation:none!important\}\}/, 'still stilled for reduced motion')
+  const clearance = readFileSync(new URL('../src/baew/clearance.ts', import.meta.url), 'utf8')
+  assert.match(clearance, /export const PAGE_CLEARANCE = false/)
+  assert.match(clearance, /if \(!PAGE_CLEARANCE\) return \[\]/)
+  const bundle = readFileSync(new URL('../strobi-widget.js', import.meta.url), 'utf8')
+  assert.ok(bundle.includes('function Pr(e,t){if(!0)return[];let n=Nr(e,t),'), 'committed bundle: the content scan returns nothing')
 })
