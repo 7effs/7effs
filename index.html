@@ -5595,6 +5595,9 @@ html.jaye-intro-active body :not(#jaye-intro-v1):not(#jaye-intro-v1 *)::before,h
    Parking the artwork far above the page (translate only: no layout change, nothing visible, it is hidden anyway) makes that loop's own in-view check
    say "off screen" and sleep. It comes back, and the loop with it, the moment the intro lifts or is skipped. */
 html.jaye-intro-active #archiveInterfaces .archive-gateway-art{translate:0 -400vh}
+/* 20 Homepage to Archive gap: another 5% on top of jaye-home-archive-gap-plus-five (clamp(117.6px,14.7vw,199.5px) and 96.6px on phones). */
+html body>main>#archiveInterfaces.archive-interface-launcher{margin-block-start:clamp(123.48px,15.435vw,209.475px)!important}
+@media(max-width:680px){html body>main>#archiveInterfaces.archive-interface-launcher{margin-block-start:101.43px!important}}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control

@@ -288,3 +288,15 @@ test('opening intro: sheens/sweeps (pseudo-elements) are held still behind the o
   // the page's own element-level rule that this one completes is still there
   assert.ok(page.includes('html.jaye-intro-active body :not(#jaye-intro-v1):not(#jaye-intro-v1 *){animation-play-state:paused!important}'))
 })
+
+test('homepage to Archive gap: a further 5% over jaye-home-archive-gap-plus-five', () => {
+  const css = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
+  const base = /jaye-home-archive-gap-plus-five">[\s\S]*?margin-block-start:clamp\(([\d.]+)px,([\d.]+)vw,([\d.]+)px\)!important[\s\S]*?max-width:680px\)\{[^}]*margin-block-start:([\d.]+)px!important/.exec(page)
+  assert.ok(base, 'existing +5% block found')
+  const [lo, vw, hi, phone] = base.slice(1).map(Number)
+  const up = /html body>main>#archiveInterfaces\.archive-interface-launcher\{margin-block-start:clamp\(([\d.]+)px,([\d.]+)vw,([\d.]+)px\)!important\}\s*@media\(max-width:680px\)\{html body>main>#archiveInterfaces\.archive-interface-launcher\{margin-block-start:([\d.]+)px!important\}\}/.exec(css)
+  assert.ok(up, 'new gap override present')
+  const got = up.slice(1).map(Number), want = [lo, vw, hi, phone].map(v => v * 1.05)
+  got.forEach((v, i) => assert.ok(Math.abs(v - want[i]) < 0.01, `value ${i}: ${v} vs ${want[i].toFixed(3)}`))
+  assert.ok(page.indexOf('jaye-home-archive-gap-plus-five') < page.indexOf('<style id="jaye-stage2-polish-v1">'), 'comes after the block it builds on')
+})
