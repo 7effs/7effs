@@ -5598,6 +5598,12 @@ html.jaye-intro-active #archiveInterfaces .archive-gateway-art{translate:0 -400v
 /* 20 Homepage to Archive gap: another 5% on top of jaye-home-archive-gap-plus-five (clamp(117.6px,14.7vw,199.5px) and 96.6px on phones). */
 html body>main>#archiveInterfaces.archive-interface-launcher{margin-block-start:clamp(123.48px,15.435vw,209.475px)!important}
 @media(max-width:680px){html body>main>#archiveInterfaces.archive-interface-launcher{margin-block-start:101.43px!important}}
+/* 21 Glimpse heading: the small eye mark in front of the word is removed. With the mark gone the word starts at the left edge of the column, in line with
+   "PRIVATE LISTENING ROOM" and "SELECT A SIDE": on a phone that is about 35px (~8%) left of where it was. On phones (up to 600px) the word also sits 4% of the screen
+   width lower (about 16px at 411px wide). Wider screens keep their vertical position: there is only ~12px between the word and the "SELECT A SIDE" row,
+   so any drop would put the tail of the "p" on it. translate only, so nothing else in the room moves. */
+html #glimpse .glimpse-heading>.section-sigil{display:none!important}
+@media(max-width:600px){html #glimpse .glimpse-room-copy .glimpse-heading{translate:0 clamp(10px,4vw,16px)}}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control

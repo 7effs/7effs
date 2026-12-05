@@ -300,3 +300,13 @@ test('homepage to Archive gap: a further 5% over jaye-home-archive-gap-plus-five
   got.forEach((v, i) => assert.ok(Math.abs(v - want[i]) < 0.01, `value ${i}: ${v} vs ${want[i].toFixed(3)}`))
   assert.ok(page.indexOf('jaye-home-archive-gap-plus-five') < page.indexOf('<style id="jaye-stage2-polish-v1">'), 'comes after the block it builds on')
 })
+
+test('Glimpse heading: eye mark removed, word nudged lower with translate only', () => {
+  const css = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
+  assert.ok(css.includes('html #glimpse .glimpse-heading>.section-sigil{display:none!important}'), 'the mark in front of "Glimpse" is hidden')
+  assert.ok(css.includes('@media(max-width:600px){html #glimpse .glimpse-room-copy .glimpse-heading{translate:0 clamp(10px,4vw,16px)}}'), 'on phones the word is 4vw lower (capped); wide screens have no room for a drop')
+  assert.ok(!/\}html #glimpse \.glimpse-room-copy \.glimpse-heading\{translate/.test(css), 'no unconditional drop')
+  assert.ok(!/#glimpse \.glimpse-heading>\.section-sigil\{[^}]*(filter|animation|transform)/.test(css), 'nothing else is done to the mark')
+  // only the Glimpse mark: the other sections keep theirs
+  assert.ok(!/html \.section-sigil\{display:none/.test(css) && !/html #(?!glimpse)[\w-]+ [^{]*\.section-sigil\{display:none/.test(css.slice(css.indexOf('/* 21 Glimpse'))))
+})
