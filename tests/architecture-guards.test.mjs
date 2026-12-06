@@ -19,12 +19,13 @@ const all = blocks(page)
 const styles = all.filter((b) => b.tag === 'style')
 const byKey = new Map(all.map((b) => [b.key, b]))
 
+// style:jaye-reflective-obsidian re-pinned to the owner's own edit in ee03578 ("Remove the JAYE top brand strip").
 // Re-pinned with the owner's approval (dead-CSS cleanup): the earlier copies of duplicated @keyframes and the nine unused ones were removed from the blocks listed below,
 // and the two scripts that shared an id with a style block were renamed (their bodies are byte-identical). Effective animations were compared before and after in a browser.
 // ---- pins (generated from the untouched page; do not edit by hand) --------------------------------------------------------------
 // [key, first 12 hex of sha256(body)]. Key = tag:id, or tag:#hash for the six unnamed scripts, or script-src:<href>.
 const BLOCKS = [
-  ['style:jaye-reflective-obsidian', 'f292917148bb'],
+  ['style:jaye-reflective-obsidian', '096965a0de99'],
   ['style:jaye-premium-craft-pass', '3d88b6490bab'],
   ['style:jaye-premium-atmospheric-materials', 'a09d230b54bc'],
   ['style:jaye-cinematic-art-direction-v1', 'f38f1e75e84c'],
@@ -189,7 +190,7 @@ const TOKENS = [
 ]
 
 // Baew runtime sources (no build output): src/**, api/**, and the committed strobi-widget.js.
-const BAEW = { src: '99409cfcd48a53e2', srcFiles: 13, api: '3466aa88b93350d2', apiFiles: 4, widgetJs: '0eca0301649c8691' }
+const BAEW = { src: '2d9b476930b54acd', srcFiles: 13, api: '3466aa88b93350d2', apiFiles: 4, widgetJs: '06c2559fbc5f5751' }
 
 // ---- helper self-tests: prove the guards can fail -------------------------------------------------------------------------------
 test('cssBalance sees a missing parenthesis, a stray closer, and ignores brackets inside strings and comments', () => {

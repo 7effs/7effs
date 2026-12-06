@@ -62,10 +62,12 @@ test('register: professional, no slang, no emoji, every text is a finished sente
   }
 })
 
-test('length: explanations 28 to 60 words, deeper items 12 to 50 words', () => {
+test('length: explanations 28 to 60 words (homepage 15 to 60), deeper items 12 to 50 words', () => {
   for (const e of entries) {
     const n = wordCount(e.explain)
-    assert.ok(n >= 28 && n <= 60, `${e.id} explain is ${n} words`)
+    // The homepage is only a pointer to the three entrances, so it may be shorter than a section explanation.
+    const min = e.id === 'home' ? 15 : 28
+    assert.ok(n >= min && n <= 60, `${e.id} explain is ${n} words`)
     for (const d of e.deeper) {
       const m = wordCount(d.text)
       assert.ok(m >= 12 && m <= 50, `${e.id} deeper item is ${m} words: ${d.text}`)
@@ -94,9 +96,15 @@ test('personal sections are described in the third person', () => {
 })
 
 test('site-specific claims match the page text', () => {
-  const must = ['Enter the Parent Space', 'Read the room', 'Generate whisper', 'Contradiction Lab', 'Counterexample Terminal', 'Pattern & Sequence', 'Logic & Deduction', 'Unsupported attribution', 'The story stays', 'Made by @cvechz']
+  const must = ['Parent&#8217;s</span><span class="parent-interface-title-line parent-interface-title-line--second">Workspace', 'Read the room', 'Generate whisper', 'Contradiction Lab', 'Counterexample Terminal', 'Pattern & Sequence', 'Logic & Deduction', 'Unsupported attribution', 'The story stays', 'Made by @cvechz']
   for (const s of must) assert.ok(html.includes(s) || html.toLowerCase().includes(s.toLowerCase()), `page does not contain "${s}"`)
   assert.doesNotMatch(html, /NO FEED\.\s*NO ALGORITHM/i, 'removed tagline stays absent')
+  // The Parent Space entry button reads "Parent’s Workspace"; Baew must name it that way and not by a label the page no longer has.
+  const parent = entries.find(e => e.id === 'parent-space')
+  assert.ok(parent, 'the parent-space entry exists')
+  const said = [parent.explain, parent.recap, ...parent.deeper.map(d => d.text)].join(' ')
+  assert.ok(said.includes('“Parent’s Workspace”'), 'Baew names the entry button the way the page does')
+  assert.ok(!said.includes('Enter the Parent Space'), 'the old button label is gone')
 })
 
 test('the Archive has no chapter display titles; the eight sections, their order and the knowledge agree', () => {

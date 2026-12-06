@@ -7,6 +7,17 @@
 <meta content="#07090D" name="theme-color"/>
 <meta content="JAYE / EFFS — personal archive and experimental digital space." name="description"/>
 <meta content="dark" name="color-scheme"/>
+<link href="https://7effs.in/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="7effs" property="og:site_name"/>
+<meta content="Je Cowww" property="og:title"/>
+<meta content="JAYE / EFFS — personal archive and experimental digital space." property="og:description"/>
+<meta content="https://7effs.in/" property="og:url"/>
+<meta content="https://7effs.in/og-image.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="JAYE 7effs: a dark underwater scene with the name in white serif type" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
 <title>Je Cowww</title>
 <style id="jaye-reflective-obsidian">
 /* JAYÉ / 7EFFS — reflective obsidian design system */
@@ -5604,6 +5615,15 @@ html body>main>#archiveInterfaces.archive-interface-launcher{margin-block-start:
    so any drop would put the tail of the "p" on it. translate only, so nothing else in the room moves. */
 html #glimpse .glimpse-heading>.section-sigil{display:none!important}
 @media(max-width:600px){html #glimpse .glimpse-room-copy .glimpse-heading{translate:0 clamp(10px,4vw,16px)}}
+/* 22 Hero cards (Cat AI chat, Experimental Worlds): they used to arrive 7.2 s / 9.2 s into the entrance, so after "Skip" the hero stayed empty for ~9 s, and
+   while at opacity 0 they could still be tabbed to and tapped. They now arrive at 4.2 s / 5.4 s (alongside the title), and a second animation holds
+   visibility:hidden until their own start, so they are neither focusable nor tappable while invisible. The reveal itself (jayeV3Card) is unchanged. */
+@keyframes jayeCardGate{from{visibility:hidden}to{visibility:visible}}
+html #archive-home.jaye-entrance-peak .hero-entry-grid>.cat-chat-mini{animation:jayeV3Card 3.3s cubic-bezier(.16,1,.3,1) 4.2s both,jayeCardGate .01s linear 4.2s both!important}
+html #archive-home.jaye-entrance-peak .hero-entry-grid>.archive-entry{animation:jayeV3Card 3.5s cubic-bezier(.16,1,.3,1) 5.4s both,jayeCardGate .01s linear 5.4s both!important}
+@media(prefers-reduced-motion:reduce){html #archive-home.jaye-entrance-peak .hero-entry-grid>.cat-chat-mini,html #archive-home.jaye-entrance-peak .hero-entry-grid>.archive-entry{animation:none!important}}
+/* 23 Baew hide button: 24px+ hit area for a mouse too (touch already gets one above); the circle itself does not change. */
+@media(pointer:fine){html .strobi-mascot-wrap .hide-strobi::after{content:"";position:absolute;inset:-3px}}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control
@@ -6109,7 +6129,7 @@ addEventListener('scroll',function(){
     <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(137,150,170,.2)">
       <label class="demi-access-label" for="demiOwnerChangePin">Change Owner PIN</label>
       <div class="demi-access-field"><input id="demiOwnerChangePin" type="password" autocomplete="new-password" minlength="4" maxlength="128" placeholder="New Owner PIN"></div>
-      <div class="demi-access-field" style="margin-top:8px"><input id="demiOwnerConfirmPin" type="password" autocomplete="new-password" minlength="4" maxlength="128" placeholder="Confirm new Owner PIN"></div>
+      <div class="demi-access-field" style="margin-top:8px"><input id="demiOwnerConfirmPin" type="password" autocomplete="new-password" minlength="4" maxlength="128" placeholder="Confirm new Owner PIN" aria-label="Confirm new Owner PIN"></div>
       <div class="demi-owner-actions"><button id="demiOwnerSavePin" type="button">SAVE OWNER PIN</button><button id="demiOwnerResetPinFields" type="button">CLEAR FIELDS</button></div>
     </div>
     <div class="demi-owner-actions"><button id="demiOwnerLock" type="button">LOCK CONTENT</button><button id="demiOwnerUnlock" type="button">UNLOCK CONTENT</button><button class="demi-owner-close" id="demiOwnerClose" type="button">CLOSE PANEL</button></div>

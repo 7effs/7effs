@@ -150,10 +150,11 @@ test('Parent Space: the Saturn artwork is replaced by a still katana cut, with n
   assert.doesNotMatch(css.slice(css.indexOf('7 Parent Space')), /saturn-planet|saturn\.webp|saturn-planet\.webp/, 'no texture or planet image is used')
 })
 
-test('Parent Space entry card is 10% taller: desktop clamp scaled by 1.1, narrow floors set above content height', () => {
-  assert.match(css, /@media\(min-width:881px\)\{html \.parent-interface-entry\{min-height:clamp\(473px,50\.6vw,660px\)\}\}/)
-  assert.match(css, /@media\(max-width:880px\)\{html \.parent-interface-entry\{min-height:368px\}\}/)
-  assert.match(css, /@media\(max-width:340px\)\{html \.parent-interface-entry\{min-height:315px\}\}/)
+test('Parent Space entry card heights (owner-tuned): desktop clamp, then the narrower floors', () => {
+  assert.match(css, /@media\(min-width:881px\)\{html \.parent-interface-entry\{min-height:clamp\(516px,55\.2vw,720px\)\}\}/)
+  for (const [max, px] of [[880, 402], [820, 327], [680, 305], [480, 273], [375, 300], [340, 344]]) {
+    assert.ok(css.includes(`@media(max-width:${max}px){html .parent-interface-entry{min-height:${px}px}}`), `${max}px floor is ${px}px`)
+  }
 })
 
 test('hero emblem removed and phone title offset; Baew bubble is neutral glass without backdrop blur and sizes to its text', () => {
@@ -309,4 +310,45 @@ test('Glimpse heading: eye mark removed, word nudged lower with translate only',
   assert.ok(!/#glimpse \.glimpse-heading>\.section-sigil\{[^}]*(filter|animation|transform)/.test(css), 'nothing else is done to the mark')
   // only the Glimpse mark: the other sections keep theirs
   assert.ok(!/html \.section-sigil\{display:none/.test(css) && !/html #(?!glimpse)[\w-]+ [^{]*\.section-sigil\{display:none/.test(css.slice(css.indexOf('/* 21 Glimpse'))))
+})
+
+test('hero cards arrive earlier and are hidden (not focusable, not tappable) until they start', () => {
+  const tail = css.slice(css.indexOf('@keyframes jayeCardGate'))
+  assert.ok(tail.includes('@keyframes jayeCardGate{from{visibility:hidden}to{visibility:visible}}'))
+  assert.ok(tail.includes('.hero-entry-grid>.cat-chat-mini{animation:jayeV3Card 3.3s cubic-bezier(.16,1,.3,1) 4.2s both,jayeCardGate .01s linear 4.2s both!important}'))
+  assert.ok(tail.includes('.hero-entry-grid>.archive-entry{animation:jayeV3Card 3.5s cubic-bezier(.16,1,.3,1) 5.4s both,jayeCardGate .01s linear 5.4s both!important}'))
+  assert.ok(tail.includes('@media(prefers-reduced-motion:reduce){html #archive-home.jaye-entrance-peak .hero-entry-grid>.cat-chat-mini,html #archive-home.jaye-entrance-peak .hero-entry-grid>.archive-entry{animation:none!important}}'))
+  // the pinned entrance block itself is untouched: the original, slower rules are still there to be overridden
+  assert.ok(page.includes('.hero-entry-grid>.cat-chat-mini{animation:jayeV3Card 3.3s cubic-bezier(.16,1,.3,1) 7.2s both!important}'))
+})
+
+test('Baew hide button gets a 24px+ hit area for a mouse too, without changing the circle', () => {
+  assert.ok(css.includes('@media(pointer:fine){html .strobi-mascot-wrap .hide-strobi::after{content:"";position:absolute;inset:-3px}}'))
+})
+
+test('head: canonical and share tags are present, the title stays as the owner wrote it', () => {
+  const head = page.slice(0, page.indexOf('</head>'))
+  assert.ok(head.includes('<title>Je Cowww</title>'))
+  for (const t of ['<link href="https://7effs.in/" rel="canonical"/>', 'property="og:type"', 'property="og:title"', 'property="og:description"', 'property="og:url"', 'property="og:image"', 'name="twitter:card"']) {
+    assert.ok(head.includes(t), `head has ${t}`)
+  }
+  assert.ok(head.includes('<meta content="https://7effs.in/og-image.jpg" property="og:image"/>'))
+  assert.ok(head.indexOf('<meta charset="utf-8"/>') < head.indexOf('property="og:title"'), 'charset stays first')
+})
+
+test('public/ ships robots.txt, sitemap.xml and the share image; vercel.json sets safe headers and no CSP', () => {
+  const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
+  assert.match(read('public/robots.txt'), /Disallow: \/api\/[\s\S]*Sitemap: https:\/\/7effs\.in\/sitemap\.xml/)
+  assert.match(read('public/sitemap.xml'), /<loc>https:\/\/7effs\.in\/<\/loc>/)
+  const jpg = readFileSync(new URL('../public/og-image.jpg', import.meta.url))
+  assert.equal(jpg[0], 0xff); assert.equal(jpg[1], 0xd8)
+  assert.ok(jpg.length > 5_000 && jpg.length < 300_000, `og image is ${jpg.length} bytes`)
+  const cfg = JSON.parse(read('vercel.json'))
+  const keys = cfg.headers.flatMap((h) => h.headers.map((x) => x.key))
+  for (const k of ['X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options', 'Permissions-Policy']) assert.ok(keys.includes(k), k)
+  assert.ok(!keys.includes('Content-Security-Policy'), 'no CSP: the page has many inline scripts')
+})
+
+test('owner PIN confirm field has an accessible name', () => {
+  assert.match(page, /<input id="demiOwnerConfirmPin"[^>]*aria-label="Confirm new Owner PIN"/)
 })

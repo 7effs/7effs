@@ -56,7 +56,7 @@ test('welcome greets by the hour and introduces Baew without claiming to be JAYE
   assert.equal(greetingFor(3), 'Hello')
   const w = brain.respond({ intent: 'welcome', domId: 'archive-home', hour: 19 })
   assert.ok(w.text.startsWith('Good evening. I’m Baew, your guide to JAYE.'))
-  assert.ok(w.text.includes('private archive'))
+  assert.ok(w.text.includes('Scroll to enter the Archive'), 'the homepage welcome points at the Archive')
   assert.ok(wordCount(w.text) <= 50, `welcome is ${wordCount(w.text)} words`)
   const elsewhere = brain.respond({ intent: 'welcome', domId: 'glimpse', hour: 9 })
   assert.ok(elsewhere.text.startsWith('Good morning.'))

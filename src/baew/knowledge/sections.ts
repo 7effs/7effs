@@ -439,7 +439,7 @@ export const SECTIONS: SectionEntry[] = [
     verification: 'verified',
     summary: 'A dedicated workspace that joins two linked systems: the Evidence Archive and the Inference Engine.',
     explain:
-      'Parent Space is a dedicated workspace that joins two linked systems: the Evidence Archive and the Inference Engine. The first presents case files to read, and the second tests claims against that evidence. Open it with “Enter the Parent Space”, and use Return to come back.',
+      'Parent Space is a dedicated workspace that joins two linked systems: the Evidence Archive and the Inference Engine. The first presents case files to read, and the second tests claims against that evidence. Open it with “Parent’s Workspace”, and use Return to come back.',
     recap: 'This is Parent Space, which holds the Evidence Archive and the Inference Engine.',
     deeper: [
       {
