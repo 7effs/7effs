@@ -7,7 +7,6 @@ const ROOT_STATIC = [
   "strobi-widget.js",
   "strobi-widget.css",
   "Music.mp3",
-  "demi.png",
   "jaye-video-background.mp4",
   "glimpse",
   "assets",
