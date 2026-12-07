@@ -352,3 +352,15 @@ test('public/ ships robots.txt, sitemap.xml and the share image; vercel.json set
 test('owner PIN confirm field has an accessible name', () => {
   assert.match(page, /<input id="demiOwnerConfirmPin"[^>]*aria-label="Confirm new Owner PIN"/)
 })
+
+test('music wave is centred in the button (not parked in a corner) and replaces the pause glyph while playing', () => {
+  const tail = css.slice(css.indexOf('html .sound-bars{'))
+  assert.ok(tail.includes('html .sound-bars{inset:0;width:auto;height:auto;margin:0;gap:3px;align-items:center;justify-content:center}'))
+  assert.ok(tail.includes('html .sound-bars span{width:3px}'))
+  for (const [n, h] of [[1, 8], [2, 14], [3, 10]]) assert.ok(tail.includes(`html .sound-bars span:nth-child(${n}){height:${h}px}`), `bar ${n}`)
+  // one visual at a time: the glyph is hidden exactly when the wave is shown (same .playing class)
+  assert.ok(tail.includes('html .sound-control.playing .sound-icon{visibility:hidden}'))
+  assert.ok(page.includes('.sound-control.playing .sound-bars{display:flex}'))
+  // markup and the original rules stay as they were
+  assert.match(page, /<span aria-hidden="true" class="sound-bars"><span><\/span><span><\/span><span><\/span><\/span>/)
+})

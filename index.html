@@ -5624,6 +5624,16 @@ html #archive-home.jaye-entrance-peak .hero-entry-grid>.archive-entry{animation:
 @media(prefers-reduced-motion:reduce){html #archive-home.jaye-entrance-peak .hero-entry-grid>.cat-chat-mini,html #archive-home.jaye-entrance-peak .hero-entry-grid>.archive-entry{animation:none!important}}
 /* 23 Baew hide button: 24px+ hit area for a mouse too (touch already gets one above); the circle itself does not change. */
 @media(pointer:fine){html .strobi-mascot-wrap .hide-strobi::after{content:"";position:absolute;inset:-3px}}
+/* 24 Music wave: the three bars sat in the lower-left corner of the button (absolute right:18px / bottom:6px in an 18px box that only held ~10px of bars), so the wave
+   looked off-centre and on phones even poked out past the button's left edge. They now fill the button and are centred on both axes (centre of the bars = centre of the
+   button, measured), a little larger so they read at this size. While the music plays the wave is the one visual in the button (the pause glyph used to sit on top of
+   where it is); the name and aria-pressed still carry the state. Off state unchanged. */
+html .sound-bars{inset:0;width:auto;height:auto;margin:0;gap:3px;align-items:center;justify-content:center}
+html .sound-bars span{width:3px}
+html .sound-bars span:nth-child(1){height:8px}
+html .sound-bars span:nth-child(2){height:14px}
+html .sound-bars span:nth-child(3){height:10px}
+html .sound-control.playing .sound-icon{visibility:hidden}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control
