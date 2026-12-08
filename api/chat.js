@@ -66,7 +66,7 @@
  * Additional maintenance note: retain rate-limit handling for provider failures.
  * Additional maintenance note: retain request timeout controls.
  */
-import { routeLocal, pickFacts, groundingBlock, wantsPageContext, cleanReply } from "../lib/cat-brain.js";
+import { routeLocal, lookupLocal, fallbackReply, pickFacts, groundingBlock, wantsPageContext, cleanReply } from "../lib/cat-brain.js";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const GROQ_MODEL = "openai/gpt-oss-20b";
@@ -226,8 +226,11 @@ export default async function handler(req, res) {
   if (!messages) return jsonError(res, 400, "Please send a valid conversation ending with a user message.");
   const style = typeof body.style === "string" && Object.hasOwn(STYLE_LABELS, body.style) ? body.style : "balanced";
   const context = validateContext(body.context);
+  const lastText = messages.at(-1).content;
+  // Handoff (see lib/cat-brain.js): `via` says which tier answered. Used by the local tiers and by the fallback when the model cannot.
+  const answer = (reply, via) => res.status(200).json({ reply, via, sources: [], webSearchUsed: false, webSearchConfigured: Boolean(process.env.TAVILY_API_KEY) });
+  const failover = () => { const reply = fallbackReply(lastText); if (reply) { answer(reply, "local-fallback"); return true; } return false; };
   try {
-    const lastText = messages.at(-1).content;
     const contactIntent = /\b(contact(?: info| details)?|reach (?:you|jaye|the creator)|instagram|gmail|email address|e-?mail me|dm (?:you|jaye|the creator)|meet (?:you|jaye|the creator)|meeting|appointment|book (?:a )?(?:call|meeting|appointment)|schedule (?:a )?(?:call|meeting)|collab(?:oration)?|business inquiry|work with (?:you|jaye|the creator))\b/i.test(lastText);
     if (contactIntent) {
       const available = [], instagram = String(process.env.CAT_INSTAGRAM_URL || "").trim(), email = String(process.env.CAT_CONTACT_EMAIL || "").trim();
@@ -238,8 +241,10 @@ export default async function handler(req, res) {
     // Small talk, identity and privacy questions are answered locally: instant, no model tokens, and works even without GROQ_API_KEY.
     const turns = messages.filter(m => m.role === "assistant").length;
     const local = routeLocal(lastText, { turns, prev: messages.slice(-3, -1).map(m => m.content).join(" ") });
-    if (local) return res.status(200).json({ reply: local.reply, sources: [], webSearchUsed: false, webSearchConfigured: Boolean(process.env.TAVILY_API_KEY) });
-    if (!process.env.GROQ_API_KEY) return jsonError(res, 503, "AI service is not configured");
+    if (local) return answer(local.reply, "local");
+    const fact = lookupLocal(lastText);
+    if (fact) return answer(fact.text, "local-lookup");
+    if (!process.env.GROQ_API_KEY) return failover() || jsonError(res, 503, "AI service is not configured");
     let results = null;
     if (process.env.TAVILY_API_KEY && wantsWebSearch(lastText)) results = await searchWeb(lastText);
     const pageContext = context && wantsPageContext(lastText, style) ? context : null;
@@ -247,8 +252,11 @@ export default async function handler(req, res) {
     const temperature = ["storyteller", "poetic"].includes(style) ? 0.85 : style === "direct" ? 0.55 : 0.75;
     const reply = cleanReply(await callGroq(modelMessages, { temperature, maxCompletionTokens: 500 }));
     if (!reply) { const e = new Error("Empty reply"); e.code = "EMPTY_REPLY"; throw e; }
-    return res.status(200).json({ reply, sources: (results || []).map(({ title, url }) => ({ title, url })), webSearchUsed: Boolean(results?.length), webSearchConfigured: Boolean(process.env.TAVILY_API_KEY) });
+    return res.status(200).json({ reply, via: "model", sources: (results || []).map(({ title, url }) => ({ title, url })), webSearchUsed: Boolean(results?.length), webSearchConfigured: Boolean(process.env.TAVILY_API_KEY) });
   } catch (error) {
+    // The model could not answer: use the matching site facts if there are any, otherwise report the error as before.
+    const modelDown = error?.code === "MISSING_KEY" || error?.name === "AbortError" || ["RATE_LIMITED", "PROVIDER_ERROR", "EMPTY_REPLY"].includes(error?.code);
+    if (modelDown && failover()) return;
     if (error?.code === "MISSING_KEY") return jsonError(res, 503, "AI service is not configured");
     if (error?.name === "AbortError") { console.error("Chat API timed out"); return jsonError(res, 504, "Cat took too long to respond. Please try again."); }
     if (error?.code === "RATE_LIMITED") {

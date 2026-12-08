@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { routeLocal, pickFacts, groundingBlock, wantsPageContext, cleanReply, FACTS, MAX_REPLY_CHARS } from '../lib/cat-brain.js'
+import { routeLocal, lookupLocal, fallbackReply, pickFacts, groundingBlock, wantsPageContext, cleanReply, FACTS, MAX_REPLY_CHARS } from '../lib/cat-brain.js'
 import handler from '../api/chat.js'
 
 const intent = (q, o) => routeLocal(q, o)?.intent ?? null
@@ -107,7 +107,7 @@ test('facts: every entry is well-formed and a question only pulls what matches',
 
 test('the memory channel fact never describes what is behind the gate or gives a passphrase', () => {
   const demi = FACTS.find(f => f.id === 'demi').text
-  assert.ok(/cannot open it/.test(demi) && /belongs to the site owner/.test(demi))
+  assert.ok(/neither the passphrase nor what is inside can be shared/.test(demi) && /belongs to the site owner/.test(demi))
   assert.ok(!/\bpin\b|\d{4,}/i.test(FACTS.map(f => f.text).join(' ')))
 })
 
@@ -239,4 +239,75 @@ test('tone: the chat page uses plain status and error wording', () => {
   const script = page.slice(page.indexOf("const endpoint='/api';"), page.indexOf('Glimpse audio controller'))
   for (const old of ['The cat is thinking', 'Waiting for the signal', 'A reply came through', 'Could not reach the signal', 'did not come through', 'Listening for a whisper', 'whisper came through']) assert.ok(!script.includes(old), old)
   for (const now of ["'Thinking…'", "'Waiting for a reply…'", "'Reply received.'", "'Could not reach the server.'", "'No reply came back.", "'Generating a whisper…'", "'New whisper ready.'"]) assert.ok(script.includes(now), now)
+})
+
+/* ── handoff tiers ── */
+test('handoff tier 2: a plain "what is <topic>" is answered from the facts, anything more goes to the model', () => {
+  const id = q => lookupLocal(q)?.id ?? null
+  assert.equal(id('what is glimpse'), 'glimpse')
+  assert.equal(id('what is the impossible'), 'impossible')
+  assert.equal(id('tell me about the anomaly protocol'), 'anomaly')
+  assert.equal(id('explain parent space'), 'parent')
+  assert.equal(id('what is demi'), 'demi')
+  assert.equal(id('what is the usual'), 'usual')
+  for (const q of ['is glimpse worth listening to', 'why is there a hindi toggle', 'what games does jaye play', 'what is the evidence archive and the engine', 'tell me a story', 'what is the weather', 'hi', '']) assert.equal(id(q), null, q)
+})
+
+test('handoff tier 4: the fallback answers from the facts, or says nothing when there is no match', () => {
+  assert.match(fallbackReply('is glimpse worth listening to'), /can.t reach my main response system[\s\S]*Side A/)
+  assert.match(fallbackReply('glimpse kya hai bhai'), /^Abhi main apne main response system/)
+  assert.equal(fallbackReply('tell me a story'), null)
+  assert.equal(fallbackReply(''), null)
+})
+
+test('endpoint handoff: `via` tells who answered, and a plain topic question costs no model call', async () => {
+  delete process.env.GROQ_API_KEY
+  await withFetch(ok('SHOULD NOT BE USED'), async calls => {
+    assert.equal((await call({ messages: [{ role: 'user', content: 'hi' }] })).body.via, 'local')
+    const look = await call({ messages: [{ role: 'user', content: 'what is the impossible' }] })
+    assert.equal(look.body.via, 'local-lookup')
+    assert.match(look.body.reply, /puzzle game/)
+    assert.equal(calls.length, 0)
+  })
+  process.env.GROQ_API_KEY = 'test-key'
+  try {
+    await withFetch(ok('A plain model answer.'), async calls => {
+      const res = await call({ messages: [{ role: 'user', content: 'recommend a movie' }] })
+      assert.equal(res.body.via, 'model'); assert.equal(calls.length, 1)
+    })
+  } finally { delete process.env.GROQ_API_KEY }
+})
+
+test('endpoint handoff: when the model fails the matching facts answer instead of an error; with no match the old error stays', async () => {
+  const failing = {
+    'provider error': async () => ({ ok: false, status: 500, headers: { get: () => null }, json: async () => ({ error: { code: 'boom' } }) }),
+    'rate limit': async () => ({ ok: false, status: 429, headers: { get: () => '7' }, json: async () => ({ error: { code: 'rate_limit' } }) }),
+    'empty reply': ok('   '),
+    timeout: async () => { throw Object.assign(new Error('aborted'), { name: 'AbortError' }) }
+  }
+  const expectedError = { 'provider error': 502, 'rate limit': 429, 'empty reply': 502, timeout: 504 }
+  process.env.GROQ_API_KEY = 'test-key'
+  try {
+    for (const [name, impl] of Object.entries(failing)) await withFetch(impl, async () => {
+      const grounded = await call({ messages: [{ role: 'user', content: 'is glimpse worth listening to' }] })
+      assert.equal(grounded.statusCode, 200, name)
+      assert.equal(grounded.body.via, 'local-fallback', name)
+      assert.match(grounded.body.reply, /Side A/, name)
+      const bare = await call({ messages: [{ role: 'user', content: 'recommend a movie' }] })
+      assert.equal(bare.statusCode, expectedError[name], name)
+    })
+  } finally { delete process.env.GROQ_API_KEY }
+  // no key at all: grounded questions still get an answer, others the honest 503
+  delete process.env.GROQ_API_KEY
+  await withFetch(ok('SHOULD NOT BE USED'), async calls => {
+    const res = await call({ messages: [{ role: 'user', content: 'is glimpse worth listening to' }] })
+    assert.equal(res.body.via, 'local-fallback'); assert.equal(calls.length, 0)
+    assert.equal((await call({ messages: [{ role: 'user', content: 'recommend a movie' }] })).statusCode, 503)
+  })
+})
+
+test('the handoff table in the brain file matches the code: every tier named there exists', () => {
+  const src = readFileSync(new URL('../lib/cat-brain.js', import.meta.url), 'utf8')
+  const chat = readFileSync(new URL('../api/chat.js', import.meta.url), 'utf8')
+  for (const via of ['local', 'local-lookup', 'model', 'local-fallback']) { assert.ok(src.includes(`via: "${via}"`), `doc ${via}`); assert.ok(chat.includes(`"${via}"`), `code ${via}`) }
 })

@@ -191,7 +191,7 @@ const TOKENS = [
 
 // Baew runtime sources (no build output): src/**, api/**, and the committed strobi-widget.js.
 // api pin re-taken on purpose when api/chat.js (Cat AI only; owner-requested) started using lib/cat-brain.js. Baew's endpoint (api/strobi-guide.js) is unchanged.
-const BAEW = { src: '2d9b476930b54acd', srcFiles: 13, api: 'f395f04e0939ccbb', apiFiles: 4, widgetJs: '06c2559fbc5f5751' }
+const BAEW = { src: '2d9b476930b54acd', srcFiles: 13, api: 'a488ddc8595858f8', apiFiles: 4, widgetJs: '06c2559fbc5f5751' }
 
 // ---- helper self-tests: prove the guards can fail -------------------------------------------------------------------------------
 test('cssBalance sees a missing parenthesis, a stray closer, and ignores brackets inside strings and comments', () => {
