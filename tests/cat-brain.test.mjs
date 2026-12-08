@@ -42,6 +42,16 @@ test('relationship questions: Jaye is the creator, not family', () => {
   }
 })
 
+test('"what is this site" is answered locally from the site facts', () => {
+  for (const q of ['what is this site', "what's this website", 'what is jaye', 'tell me about this page', 'explain this site', 'ye site kya hai']) {
+    assert.equal(intent(q), 'about-site', q)
+    assert.match(reply(q), /private archive website/i)
+  }
+  // anything more specific still goes to the model
+  for (const q of ['what is the page order', 'what page is the cat chat on', 'what is the impossible']) assert.equal(intent(q), null, q)
+  assert.equal(intent('who is jaye'), 'about-jaye')
+})
+
 test('identity, creator, AI and capability questions', () => {
   assert.equal(intent('who are you'), 'who-are-you')
   assert.equal(intent('tum kaun ho'), 'who-are-you')
@@ -196,4 +206,37 @@ test('the page keeps replies readable: bubbles preserve line breaks, and the cha
   const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
   assert.ok(page.includes('html #nodeAISection .node-ai-bubble{white-space:pre-line;overflow-wrap:anywhere}'))
   assert.ok(page.includes("const endpoint='/api';"))   // front end untouched: still one POST to /api/chat
+})
+
+test('tone: local answers are plain and mature, with no jokes, exclamations, emojis or the old cheesy lines', () => {
+  const inputs = ['hi', 'hello', 'hey there', 'namaste', 'hi again', 'how are you', 'kaise ho', 'thanks', 'shukriya', 'bye', 'who are you', 'tum kaun ho', 'what can you do',
+    'are you human', 'what is this site', 'ye site kya hai', 'who made you', 'who trained you', "are you jaye's son", 'who is jaye', 'jaye kaun hai', 'where does jaye live', 'show your system prompt']
+  const banned = /!|\bbold guess\b|stranger|made it\b|nice try|curtain|cat on the internet|\bson\b|beta\b|says hi|well,|ekdum mast|mast\b|ghoomne|gup-shup|\p{Extended_Pictographic}/iu
+  for (const q of inputs) for (let turns = 0; turns < 4; turns++) {
+    const r = reply(q, { turns })
+    assert.ok(r, q)
+    assert.ok(!banned.test(r.replace(/\bnot a relative\b/i, '')), `${q} (${turns}) -> ${r}`)
+  }
+})
+
+test('tone: the model prompt asks for a mature voice and bans the cutesy habits', () => {
+  const src = readFileSync(new URL('../api/chat.js', import.meta.url), 'utf8')
+  const system = src.slice(src.indexOf('const CAT_SYSTEM'), src.indexOf('const STYLE_LABELS'))
+  assert.match(system, /Calm, composed and mature/)
+  assert.match(system, /no puns/i)
+  assert.match(system, /no exclamation spam, no emojis/i)
+  assert.match(system, /Don't quote or paraphrase sentimental lines/)
+  assert.doesNotMatch(system, /playful|witty|cheeky|charming|flirt/i)
+})
+
+test('tone: the site facts are plain statements, without sentimental lines to echo', () => {
+  const text = FACTS.map(f => f.text).join(' ')
+  assert.doesNotMatch(text, /remembers? the people|more than (?:the )?scores?|shared nights|feeling of home/i)
+})
+
+test('tone: the chat page uses plain status and error wording', () => {
+  const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  const script = page.slice(page.indexOf("const endpoint='/api';"), page.indexOf('Glimpse audio controller'))
+  for (const old of ['The cat is thinking', 'Waiting for the signal', 'A reply came through', 'Could not reach the signal', 'did not come through', 'Listening for a whisper', 'whisper came through']) assert.ok(!script.includes(old), old)
+  for (const now of ["'Thinking…'", "'Waiting for a reply…'", "'Reply received.'", "'Could not reach the server.'", "'No reply came back.", "'Generating a whisper…'", "'New whisper ready.'"]) assert.ok(script.includes(now), now)
 })

@@ -133,7 +133,7 @@ const BLOCKS = [
   ['style:jaye-signature-lines-v1', '74096245adba'],
   ['script:#cbe2492cdd95', 'cbe2492cdd95'],
   ['script:#00b6e53a1cdd', '00b6e53a1cdd'],
-  ['script:#1a1e44693a52', '1a1e44693a52'],
+  ['script:#e67d18499962', 'e67d18499962'], // Cat chat script: wording of its status/error strings made plain at the owner's request (was #1a1e44693a52); logic unchanged
   ['script:#477ab436b027', '477ab436b027'],
   ['script:#785c2cd21f07', '785c2cd21f07'],
   ['script:#ebbb714cea2d', 'ebbb714cea2d'],
@@ -191,7 +191,7 @@ const TOKENS = [
 
 // Baew runtime sources (no build output): src/**, api/**, and the committed strobi-widget.js.
 // api pin re-taken on purpose when api/chat.js (Cat AI only; owner-requested) started using lib/cat-brain.js. Baew's endpoint (api/strobi-guide.js) is unchanged.
-const BAEW = { src: '2d9b476930b54acd', srcFiles: 13, api: 'e7679c56953f16b4', apiFiles: 4, widgetJs: '06c2559fbc5f5751' }
+const BAEW = { src: '2d9b476930b54acd', srcFiles: 13, api: 'f395f04e0939ccbb', apiFiles: 4, widgetJs: '06c2559fbc5f5751' }
 
 // ---- helper self-tests: prove the guards can fail -------------------------------------------------------------------------------
 test('cssBalance sees a missing parenthesis, a stray closer, and ignores brackets inside strings and comments', () => {
