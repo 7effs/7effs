@@ -5634,6 +5634,9 @@ html .sound-bars span:nth-child(1){height:8px}
 html .sound-bars span:nth-child(2){height:14px}
 html .sound-bars span:nth-child(3){height:10px}
 html .sound-control.playing .sound-icon{visibility:hidden}
+/* 25 Cat chat: bubbles are filled with textContent, so line breaks in a reply (paragraphs, "• " lines) collapsed into one run-on line.
+   pre-line keeps the breaks and still wraps long lines (also fixes Shift+Enter lines in the visitor's own bubble). */
+html #nodeAISection .node-ai-bubble{white-space:pre-line;overflow-wrap:anywhere}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control
