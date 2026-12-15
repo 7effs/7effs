@@ -5638,6 +5638,19 @@ html .sound-control.playing .sound-icon{visibility:hidden}
 /* 25 Cat chat: bubbles are filled with textContent, so line breaks in a reply (paragraphs, "• " lines) collapsed into one run-on line.
    pre-line keeps the breaks and still wraps long lines (also fixes Shift+Enter lines in the visitor's own bubble). */
 html #nodeAISection .node-ai-bubble{white-space:pre-line;overflow-wrap:anywhere}
+/* 26 Experimental Worlds: less rendering while the section is on screen.
+   Measured (headless Chrome, only this section animating): ~20 paints and ~10 layouts a second on desktop, 40-50 paints and 18-25 layouts on a 411px phone.
+   Cause: each tick of the animators below that are not compositor-only (button sweep moving `left`, sigil glow moving `box-shadow`, glint moving
+   `stroke-dashoffset`) re-styles and re-lays-out the section. Same motion, but only transform/opacity now, and the glint rests as a still highlight.
+   Orbits, halo and core keep their keyframes; `view-box` + 50% 50% is the same centre as before (all four groups are centred on 50,50) without measuring each group.
+   Reduced motion still turns every one of these off (the older rules above). */
+html .postai-game-section .worlds-emblem-orbit--outer,html .postai-game-section .worlds-emblem-orbit--tilt,
+html .postai-game-section .worlds-emblem-halo,html .postai-game-section .worlds-emblem-core{transform-box:view-box!important;transform-origin:50% 50%!important}
+html .postai-game-section .worlds-emblem-glint{animation:none!important;stroke-dashoffset:-16;opacity:.45}
+html #postAI-open-game.postai-game-launch::after{animation-name:ewButtonGlassSweepT!important}
+@keyframes ewButtonGlassSweepT{0%,62%{transform:translateX(0) skewX(-18deg);opacity:0}70%{opacity:1}92%,100%{transform:translateX(464%) skewX(-18deg);opacity:0}}
+html .postai-game-glyph.postai-worlds-emblem::before{animation-name:worldsSigilPulseO!important;will-change:opacity}
+@keyframes worldsSigilPulseO{from{opacity:.78}to{opacity:1}}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control

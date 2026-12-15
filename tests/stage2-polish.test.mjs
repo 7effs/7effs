@@ -364,3 +364,24 @@ test('music wave is centred in the button (not parked in a corner) and replaces 
   // markup and the original rules stay as they were
   assert.match(page, /<span aria-hidden="true" class="sound-bars"><span><\/span><span><\/span><span><\/span><\/span>/)
 })
+
+test('Experimental Worlds animates only transform/opacity: no left, box-shadow or stroke-dashoffset keyframes stay active', () => {
+  const tail = css.slice(css.indexOf('html .postai-game-section .worlds-emblem-orbit--outer,html .postai-game-section .worlds-emblem-orbit--tilt'))
+  assert.ok(tail.length > 100 && tail.length < 2000, 'section 26 exists and is the stage2 tail')
+  // the three non-compositable animators are swapped for transform/opacity ones (the old keyframes stay defined but unused)
+  assert.ok(tail.includes('html #postAI-open-game.postai-game-launch::after{animation-name:ewButtonGlassSweepT!important}'))
+  const sweep = /@keyframes ewButtonGlassSweepT\{([^@]*?)\}\n/.exec(tail)?.[1] || ''
+  assert.ok(/transform:translateX\(464%\) skewX\(-18deg\)/.test(sweep) && !/left:|width:/.test(sweep), 'sweep moves with transform only')
+  assert.ok(tail.includes('html .postai-game-glyph.postai-worlds-emblem::before{animation-name:worldsSigilPulseO!important;will-change:opacity}'))
+  const pulse = /@keyframes worldsSigilPulseO\{([^@]*?)\}\n/.exec(tail)?.[1] || ''
+  assert.ok(pulse.includes('opacity:') && !pulse.includes('box-shadow'), 'sigil pulse is opacity only')
+  assert.ok(tail.includes('html .postai-game-section .worlds-emblem-glint{animation:none!important;'), 'glint rests as a still highlight')
+  // the four SVG groups keep their own keyframes and get one fixed centre (50% 50% of the viewBox) instead of a per-group box
+  for (const g of ['orbit--outer', 'orbit--tilt', 'halo', 'core']) assert.ok(tail.includes(`html .postai-game-section .worlds-emblem-${g}`), g)
+  assert.ok(tail.includes('transform-box:view-box!important;transform-origin:50% 50%!important'))
+  // sweep distance: from left:-65% to 130% of the button, in units of the 42%-wide pseudo element
+  assert.equal(Math.round((130 + 65) / 42 * 100), 464)
+  // reduced motion still switches all of it off, and the original orbit keyframes are untouched
+  assert.ok(page.includes('.postai-game-section .worlds-emblem-glint,#postAI-open-game.postai-game-launch::after{animation:none!important}'))
+  assert.ok(page.includes('@keyframes ewOrbitClockwise{to{transform:rotate(360deg)}}'))
+})
