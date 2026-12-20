@@ -46,20 +46,12 @@ test('entrance trim: ends the intro through its own skip button after the eclips
   assert.doesNotMatch(js, /classList\.(?:add|remove)|\.remove\(\)|innerHTML|localStorage|\.hidden\s*=/, 'it only clicks skip; the pinned controller does the closing')
 })
 
-test('Instagram: a glass icon button in the top-left corner (safe link, accessible name) plus the footer credit', () => {
-  const nav = /<nav aria-label="Social link" class="glimpse-contact"><a ([^>]*)><svg[^>]*aria-hidden="true"[\s\S]*?<\/svg><\/a>(?:<svg aria-hidden="true" class="ig-katana"[\s\S]*?<\/svg>)?<\/nav>/.exec(page)
-  assert.ok(nav, 'one icon-only link in the social nav')
-  assert.match(nav[1], /href="https:\/\/www\.instagram\.com\/cvechz"/)
-  assert.match(nav[1], /target="_blank"/)
-  assert.match(nav[1], /rel="noopener noreferrer"/)
-  assert.match(nav[1], /aria-label="[^"]*Instagram[^"]*"/)
-  assert.ok(page.indexOf('class="glimpse-contact"') < page.indexOf('id="archive-home"'), 'it comes before the hero')
-  assert.match(nav[0], /<circle[^>]*\/><path/, 'head and shoulders')
-  assert.match(css, /html main>nav\.glimpse-contact a\{[^}]*width:52px;height:30px[^}]*border-radius:9px/)
-  assert.doesNotMatch(nav[0], /<rect|<path d="M12 2|r=".6"/, 'an account (person) symbol, not the Instagram logo')
-  assert.match(css, /html main>nav\.glimpse-contact a\{[^}]*backdrop-filter:blur\(var\(--glass-blur\)\)/)
-  assert.match(css, /html main>nav\.glimpse-contact a::before\{[^}]*conic-gradient\(from 200deg/)
-  assert.match(css, /html main>nav\.glimpse-contact a:focus-visible\{[^}]*outline:2px/)
+test('Instagram: the top-left icon button is gone (owner request); the footer credit stays', () => {
+  assert.ok(!page.includes('glimpse-contact"'), 'no social nav in the markup')
+  assert.ok(!page.includes('jaye-contact-symbol'), 'its swap script is gone')
+  assert.ok(!/class="ig-(main|alt|katana)"/.test(page), 'no leftover glyphs')
+  const stage2 = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
+  assert.ok(!stage2.includes('glimpse-contact'), 'no stage2 rules for it')
   const m = /<footer>\s*<a ([^>]*)>([^<]*)<\/a>\s*<\/footer>/.exec(page)
   assert.ok(m, 'footer holds one link')
   assert.match(m[1], /href="https:\/\/www\.instagram\.com\/cvechz"/)
@@ -160,7 +152,6 @@ test('Parent Space entry card heights (owner-tuned): desktop clamp, then the nar
 test('hero emblem removed and phone title offset; Baew bubble is neutral glass without backdrop blur and sizes to its text', () => {
   assert.match(css, /html #archive-home \.hero-signature\{display:none!important\}/, 'the compass emblem is removed')
   assert.match(css, /@media\(max-width:760px\)\{html #archive-home \.hero-composition\{margin-top:max\(0px,calc\(19\.4vh - 116px\)\);margin-top:max\(0px,calc\(19\.4svh - 116px\)\)\}\}/)
-  assert.match(css, /html main>nav\.glimpse-contact\{position:absolute;top:19px;left:-9px/)
   const rule = css.match(/html \.strobi-widget \.strobi-bubble\{[^}]*\}/)[0]
   assert.match(rule, /width:fit-content/)
   assert.match(rule, /-webkit-backdrop-filter:none;backdrop-filter:none/)
@@ -187,31 +178,17 @@ test('Baew bubble body is a lighter steel than the dark sections it floats over,
   assert.match(v, /--pill-a:20,26,40/)
 })
 
-test('hero text keeps a dark halo over the photo, and the contact pill has a larger invisible touch area', () => {
+test('hero text keeps a dark halo over the photo', () => {
   assert.match(css, /html #archive-home \.hero-composition p\.jaye-sig\{color:#e6ebf3;text-shadow:/)
   assert.match(css, /\.hero-name-second\{text-shadow:0 1px 2px rgba\(0,0,0,\.6\)/)
-  assert.match(css, /html main>nav\.glimpse-contact a::after\{content:"";position:absolute;inset:-7px -6px\}/)
 })
 
-test('contact button: the whole button changes shape (pill <-> round bead with a butterfly) every 5 s, with no needless background work', () => {
-  const nav = /<nav aria-label="Social link" class="glimpse-contact">([\s\S]*?)<\/nav>\s*<script>([\s\S]*?)<\/script>/.exec(page)
-  assert.ok(nav, 'the swap script sits right after the nav')
-  const link = /<a [^>]*>[\s\S]*?<\/a>/.exec(nav[1])[0]
-  assert.equal((link.match(/<svg/g) || []).length, 2, 'account symbol + butterfly, both inside the one link')
-  assert.equal((link.match(/aria-hidden="true"/g) || []).length, 2, 'both glyphs hidden from assistive tech; the link keeps its own name')
-  assert.match(link, /class="ig-main"/)
-  assert.match(link, /class="ig-alt"/)
-  assert.ok(!/ig-katana/.test(page), 'the katana overlay is gone')
-  const js = nav[2].replace(/\/\*[\s\S]*?\*\//g, '')
-  assert.match(js, /setInterval\([\s\S]*?,5000\)/, 'one 5-second timer')
-  assert.match(js, /clearInterval/, 'the timer is cleared when it should not run')
-  for (const gate of ['document.hidden', 'IntersectionObserver', 'prefers-reduced-motion', 'jaye-intro-active', 'visibilitychange'])
-    assert.ok(js.includes(gate), 'runs only when allowed: ' + gate)
-  assert.ok(!/requestAnimationFrame|setTimeout/.test(js), 'no frame loop or chained timeouts')
-  const css = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
-  assert.match(css, /a\.is-alt\{width:30px;margin:0 11px;border-radius:15px\}/, 'the pill narrows to a round bead, keeping its footprint')
-  assert.match(css, /a\.is-alt \.ig-alt\{opacity:1/)
-  assert.match(css, /prefers-reduced-motion:reduce\)\{[^@]*\.ig-alt\{display:none\}/, 'reduced motion never shows the bead state')
+test('Baew: the "Baew Tips - tap for help" caption is hidden from the page stylesheet only; the widget and its help button are untouched', () => {
+  const stage2 = page.slice(page.indexOf('<style id="jaye-stage2-polish-v1">'), page.indexOf('</style>', page.indexOf('<style id="jaye-stage2-polish-v1">')))
+  assert.ok(stage2.includes('html .strobi-widget .tap-label{display:none!important}'))
+  // the accessible name and tooltip of the mascot button live in the widget bundle, which this change does not touch
+  const bundle = readFileSync(new URL('../strobi-widget.js', import.meta.url), 'utf8')
+  assert.ok(bundle.includes('Open Baew help menu') && bundle.includes('tap-label'), 'bundle still ships the button name and the (now hidden) caption')
 })
 
 test('performance: lighter tap burst and offscreen animation pause are additive and bounded', () => {

@@ -5530,18 +5530,6 @@ html .strobi-widget .strobi-bubble .bubble-secondary{font-size:9.5px}
 html .strobi-widget .strobi-bubble .mode-pill{font-size:9px;padding:7px 5px!important}
 html .strobi-widget .strobi-bubble .mode-pill.is-active:after{left:5px;right:5px}
 @media(prefers-contrast:more),(prefers-reduced-transparency:reduce){html .strobi-widget .strobi-bubble{background:linear-gradient(rgb(var(--glass)),rgb(var(--glass))) padding-box,linear-gradient(rgba(var(--rim-hi),.6),rgba(var(--rim-hi),.6)) border-box}}
-/* 10 Instagram: back in the top-left corner as a glass button (the site's optical glass, same material as the music control). Icon only; the footer credit stays. */
-html main>nav.glimpse-contact{position:absolute;top:19px;left:-9px;z-index:20;margin:0;width:auto}
-html main>nav.glimpse-contact a{position:relative;isolation:isolate;display:grid;place-items:center;width:52px;height:30px;min-height:0;padding:0;gap:0;border:1px solid rgba(137,150,170,.12);border-radius:9px;color:rgba(226,232,243,.92);transform:none;background:linear-gradient(112deg,var(--glass-sheen) 0,rgba(255,255,255,.04) 24%,rgba(255,255,255,0) 46%),linear-gradient(135deg,var(--glass-tint),var(--glass-tint-deep) 74%);box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.04);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));transition:color .2s,box-shadow .2s}
-html main>nav.glimpse-contact a::before{content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;pointer-events:none;background:conic-gradient(from 200deg,var(--glass-rim),var(--glass-rim-faint) 24%,var(--glass-rim-faint) 52%,rgba(226,234,248,.14) 74%,var(--glass-rim));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-html main>nav.glimpse-contact a svg{display:block;width:18px;height:18px}
-html main>nav.glimpse-contact a:hover{color:#fff;transform:none;box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.06)}
-html main>nav.glimpse-contact a:focus-visible{color:#fff;transform:none;outline:2px solid rgba(238,243,252,.92);outline-offset:2px}
-html[data-glass="refract"] main>nav.glimpse-contact a{-webkit-backdrop-filter:url(#jaye-glass-refract-sound) blur(var(--glass-refract-blur)) saturate(var(--glass-saturate));backdrop-filter:url(#jaye-glass-refract-sound) blur(var(--glass-refract-blur)) saturate(var(--glass-saturate))}
-@media(min-width:761px){html main>nav.glimpse-contact{top:27px}html main>nav.glimpse-contact a{width:62px;height:36px;border-radius:10px}html main>nav.glimpse-contact a svg{width:20px;height:20px}}
-@media(prefers-reduced-motion:reduce){html main>nav.glimpse-contact a{transition:none}}
-@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){html main>nav.glimpse-contact a,html[data-glass="refract"] main>nav.glimpse-contact a{background:linear-gradient(135deg,rgba(24,31,43,.97),rgba(7,9,13,.97) 72%);-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media(forced-colors:active){html main>nav.glimpse-contact a,html[data-glass="refract"] main>nav.glimpse-contact a{background:Canvas;border-color:CanvasText;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}html main>nav.glimpse-contact a::before{display:none}}
 /* 11 Cat AI and Experimental Worlds entry cards: deeper midnight body, firmer edge and brighter small text, so they read clearly over the cover image. */
 html #archive-home .hero-entry-grid>.cat-chat-mini,html #archive-home .hero-entry-grid>.archive-entry{background:linear-gradient(115deg,rgba(13,19,34,.97),rgba(5,8,16,.99) 62%,rgba(9,14,26,.98))!important;border-color:rgba(158,178,212,.4)!important;box-shadow:inset 0 1px 0 rgba(206,220,244,.12),0 14px 30px rgba(0,0,0,.4)}
 html #archive-home .hero-entry-grid .cat-chat-mini-copy small,html #archive-home .hero-entry-grid .archive-entry-copy span,html #archive-home .hero-entry-grid .archive-entry-copy small{color:#b4c0d3}
@@ -5550,21 +5538,6 @@ html #archive-home .hero-entry-grid .entry-eyebrow{color:#b4c0d3}
 html #archive-home .hero-composition p.jaye-sig{color:#e6ebf3;text-shadow:0 0 1px rgba(0,0,0,.9),0 0 5px rgba(0,0,0,.75),0 1px 12px rgba(0,0,0,.55)}
 html #archive-home .hero-composition .hero-name-second{text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.4),0 0 36px rgba(190,210,255,.3)}
 html #archive-home .hero-composition .hero-title-name{text-shadow:0 1px 2px rgba(0,0,0,.4),0 14px 55px rgba(3,4,4,.38)}
-/* 13 Contact pill: an invisible larger touch area (about 64 x 44) around the 52 x 30 button. */
-html main>nav.glimpse-contact a::after{content:"";position:absolute;inset:-7px -6px}
-@media(min-width:761px){html main>nav.glimpse-contact a::after{inset:-4px -3px}}
-/* 14 Contact button: the whole button changes shape. The glass pill narrows into a round bead (width + radius; the margins keep its centre and the
-   nav's footprint fixed, so nothing around it moves) while the account symbol cross-fades into a butterfly; 5 s later it reverses.
-   Toggled by the small script after the nav. */
-html main>nav.glimpse-contact a{transition:color .2s,box-shadow .2s,width .7s cubic-bezier(.3,1.25,.5,1),margin .7s cubic-bezier(.3,1.25,.5,1),border-radius .7s cubic-bezier(.3,1.25,.5,1)}
-html main>nav.glimpse-contact a.is-alt{width:30px;margin:0 11px;border-radius:15px}
-html main>nav.glimpse-contact a svg{grid-area:1/1;transition:opacity .45s ease,transform .6s cubic-bezier(.3,1.25,.5,1)}
-html main>nav.glimpse-contact a .ig-alt{opacity:0;transform:scale(.55) rotate(-24deg)}
-html main>nav.glimpse-contact a.is-alt .ig-main{opacity:0;transform:scale(.55) rotate(24deg)}
-html main>nav.glimpse-contact a.is-alt .ig-alt{opacity:1;transform:none}
-@media(min-width:761px){html main>nav.glimpse-contact a.is-alt{width:36px;margin:0 13px;border-radius:18px}}
-@media(prefers-reduced-motion:reduce){html main>nav.glimpse-contact a,html main>nav.glimpse-contact a svg{transition:none}html main>nav.glimpse-contact a .ig-alt{display:none}}
-@media(forced-colors:active){html main>nav.glimpse-contact a .ig-alt{display:none}}
 /* 15 Tap burst, about half the cost (the pinned original script is untouched; see the small observer script after the contact nav).
    Here: each ring's second line is dropped, the large blurred glows are smaller or gone, and every part runs ~20% shorter. */
 html #touchFxLayer .touch-ring{box-shadow:0 0 8px rgba(196,203,212,.36)}
@@ -5651,6 +5624,9 @@ html #postAI-open-game.postai-game-launch::after{animation-name:ewButtonGlassSwe
 @keyframes ewButtonGlassSweepT{0%,62%{transform:translateX(0) skewX(-18deg);opacity:0}70%{opacity:1}92%,100%{transform:translateX(464%) skewX(-18deg);opacity:0}}
 html .postai-game-glyph.postai-worlds-emblem::before{animation-name:worldsSigilPulseO!important;will-change:opacity}
 @keyframes worldsSigilPulseO{from{opacity:.78}to{opacity:1}}
+/* 27 Baew: the small "Baew Tips - tap for help" caption under the mascot is hidden (owner request). Only the caption; the mascot, its help menu,
+   its accessible name ("Open Baew help menu") and its drag/tap behaviour are untouched. Hidden from here so the pinned widget bundle stays as it is. */
+html .strobi-widget .tap-label{display:none!important}
 </style>
 <script id="jaye-entrance-trim-v1">
 /* With the JAYE wordmark scene removed, the eclipse is the last beat. Once the intro starts playing, end it through its own skip control
@@ -5724,18 +5700,6 @@ fold();
 </script>
 
 <main>
-<nav aria-label="Social link" class="glimpse-contact"><a aria-label="@cvechz on Instagram, opens in a new tab" href="https://www.instagram.com/cvechz" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="ig-main" focusable="false" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.6" r="4.1"/><path d="M4.4 20.2c0-3 2.1-5 5-5h5.2c2.9 0 5 2 5 5 0 .7-.5 1.2-1.2 1.2H5.6c-.7 0-1.2-.5-1.2-1.2z"/></svg><svg aria-hidden="true" class="ig-alt" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M11.1 11.3C10.6 7.4 7.7 4.3 4.3 4.3c-1.2 0-1.6 1.3-1 3.1.9 2.6 3.6 4.2 7.8 3.9zM11.1 12.7c-3.5-.2-6.5 1.2-7.2 3.6-.5 1.8.5 3.4 2.3 3.4 2.6 0 4.6-2.9 4.9-7z"/><g transform="matrix(-1 0 0 1 24 0)"><path d="M11.1 11.3C10.6 7.4 7.7 4.3 4.3 4.3c-1.2 0-1.6 1.3-1 3.1.9 2.6 3.6 4.2 7.8 3.9zM11.1 12.7c-3.5-.2-6.5 1.2-7.2 3.6-.5 1.8.5 3.4 2.3 3.4 2.6 0 4.6-2.9 4.9-7z"/></g><path d="M12 8.1c.5 0 .9.4.9.9v7.4c0 .5-.4.9-.9.9s-.9-.4-.9-.9V9c0-.5.4-.9.9-.9z"/><path d="M11.6 8.3C11.1 6.8 10.2 5.8 9.1 5.3M12.4 8.3c.5-1.5 1.4-2.5 2.5-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width=".9"/></svg></a></nav>
-<script>/* jaye-contact-symbol-v1: every 5 s the whole contact button changes shape - the glass pill morphs into a round liquid-glass bead holding a butterfly - and 5 s later it is the pill again.
-   The timer only exists while it can be seen: it is cleared when the tab is hidden, the intro is running, the button is scrolled out of view,
-   or reduced motion is on (then the pill simply stays). Nothing runs in the background otherwise. */
-(function(){var a=document.querySelector("main>nav.glimpse-contact a");if(!a)return;var root=document.documentElement,mq=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)"),t=0,seen=true,alt=false;
-function ok(){return !document.hidden&&seen&&!root.classList.contains("jaye-intro-active")&&!(mq&&mq.matches)}
-function sync(){if(ok()){if(!t)t=setInterval(function(){alt=!alt;a.classList.toggle("is-alt",alt)},5000)}else if(t){clearInterval(t);t=0}}
-document.addEventListener("visibilitychange",sync);
-if("IntersectionObserver"in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;sync()}).observe(a);
-if("MutationObserver"in window)new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:["class"]});
-if(mq&&mq.addEventListener)mq.addEventListener("change",function(){if(mq.matches){alt=false;a.classList.remove("is-alt")}sync()});
-sync()})();</script>
 <script>/* jaye-tap-burst-lite-v1: the original tap burst (script above, untouched) builds 31 nodes per tap. Each node costs a style recalculation in this
    page's large stylesheet plus an animated layer, so as soon as a burst is inserted - before it is ever styled - keep half of its particles,
    streaks and fragments (still evenly spaced) and drop the widest ring, and keep at most 3 bursts alive (the original allows 5). */
